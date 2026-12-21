@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Karan &amp; Pooja · 24.01.2027</title>
+  <meta name="description" content="You're invited to the wedding celebrations of Karan and Pooja · 24 January 2027" />
+  <meta property="og:title" content="Karan &amp; Pooja are getting married" />
+  <meta property="og:description" content="Join us · 24 January 2027" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://karan-g5.github.io/marriage/invitation/v2/" />
+  <meta name="theme-color" content="#f6efe4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6efe4; --paper-2: #efe4d3; --ink: #241c17; --muted: #7a6a5c;
+      --terra: #c4532d; --saffron: #e9a23b; --rose: #d9798f; --leaf: #5f7d4a; --plum: #4a2338;
+      --line: rgba(36, 28, 23, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Manrope", system-ui, sans-serif; color: var(--ink); background: var(--paper);
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    /* soft paper grain */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+    .label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+    /* progress bar */
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--saffron), var(--terra), var(--rose)); transform-origin: left; transform: scaleX(0); }
+
+    /* ---------- Top bar ---------- */
+    .top { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; padding: 16px clamp(16px, 4vw, 40px); transition: background .4s, backdrop-filter .4s; }
+    .top.solid { background: rgba(246, 239, 228, 0.75); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .mono { font-family: "Instrument Serif", serif; font-size: 1.5rem; letter-spacing: 0.02em; }
+    .mono i { color: var(--terra); }
+    .top a { color: var(--ink); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; border: 1px solid var(--ink); border-radius: 999px; padding: 8px 14px; transition: background .3s, color .3s; }
+    .top a:hover { background: var(--ink); color: var(--paper); }
+
+    /* ---------- Hero ---------- */
+    .hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(24px, 5vw, 70px); padding-top: 90px; padding-bottom: 40px; }
+    .hero h1 { font-size: clamp(4.2rem, 13vw, 11rem); line-height: 0.86; letter-spacing: -0.02em; }
+    .hero h1 span { display: block; overflow: hidden; }
+    .hero h1 span > em { display: inline-block; font-style: normal; transform: translateY(105%); animation: rise 1.2s cubic-bezier(.2,.8,.2,1) forwards; }
+    .hero h1 span:nth-child(2) > em { animation-delay: .12s; font-style: italic; color: var(--terra); padding-left: 0.6em; }
+    .hero h1 span:nth-child(3) > em { animation-delay: .24s; }
+    @keyframes rise { to { transform: none; } }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; opacity: 0; animation: fade 1s .7s forwards; }
+    .hero-meta div { border-top: 1px solid var(--ink); padding-top: 10px; min-width: 120px; }
+    .hero-meta strong { display: block; font-family: "Instrument Serif", serif; font-weight: 400; font-size: 1.6rem; margin-top: 4px; }
+    @keyframes fade { to { opacity: 1; } }
+
+    .window { position: relative; justify-self: center; width: min(420px, 100%); aspect-ratio: 3 / 4.2; opacity: 0; animation: fade 1.4s .3s forwards; }
+    .window .sun {
+      position: absolute; inset: 0; border-radius: 999px 999px 0 0; overflow: hidden;
+      background: linear-gradient(180deg, #f3c27a 0%, #ec9a5a 38%, #d4613f 70%, #8c3a3a 100%);
+    }
+    .window .sun::before { /* setting sun */
+      content: ""; position: absolute; left: 50%; width: 46%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, 0);
+      top: var(--sun, 46%); background: radial-gradient(circle, #fff3d1 0%, #ffd98f 55%, rgba(255, 217, 143, 0) 72%);
+      transition: top .1s linear;
+    }
+    .window .sun svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; }
+    .badge { position: absolute; right: -6%; bottom: 8%; width: clamp(110px, 30%, 140px); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; box-shadow: 0 14px 30px rgba(36,28,23,0.25); }
+    .badge svg { position: absolute; inset: 0; animation: spin 18s linear infinite; }
+    .badge b { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 2rem; font-style: italic; color: var(--saffron); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- Marquee ---------- */
+    .marquee { border-block: 1px solid var(--ink); overflow: hidden; padding: 18px 0; background: var(--paper-2); }
+    .marquee-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+    .marquee-track span { font-family: "Instrument Serif", serif; font-size: clamp(2rem, 6vw, 3.6rem); white-space: nowrap; padding-right: 0.6em; }
+    .marquee-track span i { color: var(--terra); font-style: normal; padding-left: 0.6em; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- Invite statement ---------- */
+    .statement { padding: clamp(90px, 16vh, 180px) 0; }
+    .statement .label { margin-bottom: 26px; display: block; }
+    .statement p.big { font-family: "Instrument Serif", serif; font-size: clamp(2rem, 5.6vw, 4.4rem); line-height: 1.08; letter-spacing: -0.01em; max-width: 18em; }
+    .statement .w { opacity: 0.14; transition: opacity .35s; }
+    .statement .w.on { opacity: 1; }
+    .statement .w.hl { font-style: italic; color: var(--terra); }
+    .families { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 50px; max-width: 760px; }
+    .families p { border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+    .families p:empty { display: none; }
+
+    /* ---------- Events: vertical scroll drives a horizontal track ---------- */
+    .events { position: relative; height: calc(var(--n, 4) * 85vh); background: var(--ink); color: var(--paper); }
+    .events-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+    .events-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 0 clamp(16px, 4vw, 40px); margin-bottom: 4vh; }
+    .events-head h2 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 0.95; }
+    .events-head h2 i { color: var(--saffron); }
+    .events-head .label { color: rgba(246,239,228,0.6); }
+    .track { display: flex; gap: clamp(16px, 3vw, 32px); padding: 0 clamp(16px, 4vw, 40px); will-change: transform; }
+    .card {
+      flex: 0 0 auto; width: min(440px, 82vw); height: min(58vh, 520px); border-radius: 28px; padding: 26px;
+      background: var(--c); color: var(--ink); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card .art { position: absolute; right: -14%; top: -10%; width: 80%; opacity: 0.9; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+    .card:hover .art { transform: rotate(12deg) scale(1.05); }
+    .card .n { font-family: "Instrument Serif", serif; font-size: 1.1rem; position: relative; }
+    .card h3 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(3rem, 9vw, 4.6rem); line-height: 0.9; position: relative; }
+    .card .details { position: relative; border-top: 1px solid rgba(36,28,23,0.3); padding-top: 14px; display: grid; gap: 4px; font-size: 0.98rem; }
+    .card .details .tbd { font-style: italic; opacity: 0.7; }
+    .card a { justify-self: start; margin-top: 8px; color: var(--ink); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border-bottom: 1.5px solid currentColor; }
+    .card.end { background: transparent; border: 1px dashed rgba(246,239,228,0.35); color: var(--paper); justify-content: center; align-items: center; text-align: center; width: min(320px, 70vw); }
+    .card.end p { font-family: "Instrument Serif", serif; font-size: 2rem; line-height: 1.1; }
+    .card.end p i { color: var(--saffron); }
+
+    /* ---------- Countdown ---------- */
+    .countdown { padding: clamp(90px, 16vh, 170px) 0; text-align: center; }
+    .countdown h2 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1; }
+    .countdown h2 i { color: var(--terra); }
+    .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 20px); max-width: 760px; margin: 50px auto 0; }
+    .clock div { border: 1px solid var(--ink); border-radius: 22px; padding: clamp(16px, 3vw, 28px) 6px; }
+    .clock b { display: block; font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(2.4rem, 9vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .clock span { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 44px; padding: 16px 26px; border-radius: 999px; border: 0; cursor: pointer; background: var(--terra); color: var(--paper); font: 600 0.78rem "Manrope", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; transition: transform .3s, background .3s; }
+    .btn:hover { transform: translateY(-2px); background: var(--ink); }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--ink); padding: 60px 0 calc(40px + env(safe-area-inset-bottom)); }
+    footer .sig { font-family: "Instrument Serif", serif; font-size: clamp(3.6rem, 16vw, 12rem); line-height: 0.85; letter-spacing: -0.02em; }
+    footer .sig i { color: var(--terra); }
+    footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .window { width: min(300px, 78vw); order: -1; }
+      .families { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .clock { grid-template-columns: repeat(2, 1fr); }
+      .top a { padding: 7px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .statement .w { opacity: 1; }
+      .events { height: auto; } .events-sticky { position: static; height: auto; padding: 80px 0; }
+      .track { flex-direction: column; align-items: center; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <nav class="top" id="top">
+    <div class="mono">K<i>&amp;</i>P</div>
+    <a href="#events">The events</a>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header class="wrap hero">
+    <div>
+      <p class="label" style="margin-bottom:20px">We're getting married</p>
+      <h1 class="serif">
+        <span><em>Karan</em></span>
+        <span><em>&amp;</em></span>
+        <span><em>Pooja</em></span>
+      </h1>
+      <div class="hero-meta">
+        <div><span class="label">Date</span><strong>24 January 2027</strong></div>
+        <div><span class="label">Celebrations</span><strong id="ev-count">4 events</strong></div>
+      </div>
+    </div>
+
+    <div class="window" aria-hidden="true">
+      <div class="sun" id="sun">
+        <!-- layered hills / domes, original artwork -->
+        <svg viewBox="0 0 400 220" preserveAspectRatio="none">
+          <path d="M0 120 C60 90 110 110 160 95 C220 78 270 100 320 88 C360 80 385 92 400 96 V220 H0Z" fill="#a94a35" opacity="0.7"/>
+          <path d="M120 150 V118 C120 100 140 92 150 80 C155 74 157 68 157 60 C157 68 159 74 164 80 C174 92 194 100 194 118 V150Z M250 150 V126 C250 112 262 106 270 98 C274 94 275 90 275 84 C275 90 276 94 280 98 C288 106 300 112 300 126 V150Z" fill="#6b2a2a"/>
+          <path d="M0 160 C80 140 150 156 220 146 C290 136 340 150 400 144 V220 H0Z" fill="#4a2338"/>
+          <path d="M0 196 C100 180 220 200 400 186 V220 H0Z" fill="#241c17"/>
+        </svg>
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+          <text font-family="Manrope, sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.6" fill="#f6efe4"><textPath href="#circ">SAVE THE DATE · 24.01.2027 · </textPath></text></svg>
+        <b>K&amp;P</b>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- ===== Statement ===== -->
+  <section class="wrap statement">
+    <span class="label">The invitation</span>
+    <p class="big" id="statement">With the blessings of our families, we joyfully invite you to celebrate the wedding of Karan and Pooja — come for the colour, stay for the dancing, and leave with full hearts.</p>
+    <div class="families">
+      <p id="groom-parents"></p>
+      <p id="bride-parents"></p>
+    </div>
+  </section>
+
+  <!-- ===== Events ===== -->
+  <section class="events" id="events">
+    <div class="events-sticky">
+      <div class="events-head">
+        <h2 class="serif">The <i>celebrations</i></h2>
+        <span class="label">Scroll →</span>
+      </div>
+      <div class="track" id="track"></div>
+    </div>
+  </section>
+
+  <!-- ===== Countdown ===== -->
+  <section class="wrap countdown">
+    <span class="label reveal">Counting down</span>
+    <h2 class="serif reveal" style="margin-top:16px">Until we say <i>forever</i></h2>
+    <div class="clock reveal" id="clock">
+      <div><b id="cd-d">00</b><span>Days</span></div>
+      <div><b id="cd-h">00</b><span>Hours</span></div>
+      <div><b id="cd-m">00</b><span>Minutes</span></div>
+      <div><b id="cd-s">00</b><span>Seconds</span></div>
+    </div>
+    <button class="btn reveal" id="add-cal" type="button">Add to calendar ↗</button>
+  </section>
+
+  <footer class="wrap">
+    <p class="label">With love</p>
+    <p class="sig reveal">Karan <i>&amp;</i> Pooja</p>
+    <div class="row"><span class="label">24 · 01 · 2027</span><span class="label">Your presence is our blessing</span></div>
+  </footer>
+
+  <script>
+    // ============ EDIT YOUR DETAILS HERE ============
+    // Leave a field as "" and it is hidden (or shown as "to be announced").
+    const FAMILY = {
+      groomParents: "",   // e.g. "Son of Mrs. ____ & Mr. ____"
+      brideParents: ""    // e.g. "Daughter of Mrs. ____ & Mr. ____"
+    };
+    // date: "YYYY-MM-DD", time: shown as written, map: a Google Maps link
+    const EVENTS = [
+      { name: "Haldi",   date: "", time: "", venue: "", map: "", art: "haldi" },
+      { name: "Mehendi", date: "", time: "", venue: "", map: "", art: "mehendi" },
+      { name: "Sangeet", date: "", time: "", venue: "", map: "", art: "sangeet" },
+      { name: "Wedding", date: "2027-01-24", time: "", venue: "", map: "", art: "wedding" }
+    ];
+    // =================================================
+
+    const $ = id => document.getElementById(id);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    $("groom-parents").textContent = FAMILY.groomParents;
+    $("bride-parents").textContent = FAMILY.brideParents;
+    $("ev-count").textContent = EVENTS.length + " events";
+
+    // Marquee
+    const words = EVENTS.map(e => `${esc(e.name)}<i>✦</i>`).join(" ");
+    $("marquee").innerHTML = `<span>${words}</span><span>${words}</span><span>${words}</span><span>${words}</span>`;
+
+    // Simple original line-art per event
+    const ART = {
+      haldi:   { c: "#f2c14e", svg: `<g fill="none" stroke="#241c17" stroke-width="2">${Array.from({length: 12}, (_, i) => `<ellipse cx="100" cy="58" rx="13" ry="38" transform="rotate(${i * 30} 100 100)"/>`).join("")}<circle cx="100" cy="100" r="16" fill="#c4532d" stroke="none"/></g>` },
+      mehendi: { c: "#a9bf8a", svg: `<g fill="none" stroke="#241c17" stroke-width="2"><path d="M100 190 V20"/>${Array.from({length: 7}, (_, i) => { const y = 170 - i * 22, s = i % 2 ? 1 : -1; return `<path d="M100 ${y} C${100 + s * 30} ${y - 24} ${100 + s * 62} ${y - 8} ${100 + s * 70} ${y - 30} C${100 + s * 44} ${y - 40} ${100 + s * 14} ${y - 22} 100 ${y}Z"/>`; }).join("")}</g>` },
+      sangeet: { c: "#eba5b4", svg: `<g fill="none" stroke="#241c17" stroke-width="2"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="32"/><circle cx="100" cy="100" r="8" fill="#241c17"/><path d="M150 30 L176 10"/></g>` },
+      wedding: { c: "#e48a5f", svg: `<g fill="none" stroke="#241c17" stroke-width="2"><path d="M30 190 V90 M170 190 V90 M20 90 H180"/><path d="M26 90 C26 56 70 46 100 14 C130 46 174 56 174 90"/><path d="M100 14 V2"/><path d="M70 190 C70 160 85 146 100 132 C115 146 130 160 130 190"/><circle cx="100" cy="132" r="6" fill="#241c17"/></g>` }
+    };
+    function fmtDate(iso) {
+      if (!iso) return "";
+      return new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+    $("track").innerHTML = EVENTS.map((e, i) => {
+      const a = ART[e.art] || ART.wedding;
+      const when = [fmtDate(e.date), e.time].filter(Boolean).join(" · ");
+      return `<article class="card" style="--c:${a.c}">
+        <svg class="art" viewBox="0 0 200 200" aria-hidden="true">${a.svg}</svg>
+        <span class="n">(${String(i + 1).padStart(2, "0")})</span>
+        <div>
+          <h3>${esc(e.name)}</h3>
+          <div class="details">
+            <span class="${when ? "" : "tbd"}">${esc(when || "Date to be announced")}</span>
+            ${e.venue ? `<span>${esc(e.venue)}</span>` : ""}
+            ${e.map ? `<a href="${esc(e.map)}" target="_blank" rel="noopener">Get directions</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+    }).join("") + `<div class="card end"><p>See you<br>there, <i>with love</i></p></div>`;
+    $("events").style.setProperty("--n", EVENTS.length + 1);
+
+    // Statement: split into words that light up as you read down
+    const st = $("statement");
+    const HL = new Set(["Karan", "Pooja", "colour,", "dancing,", "hearts."]);
+    st.innerHTML = st.textContent.split(" ").map(w => `<span class="w${HL.has(w) ? " hl" : ""}">${esc(w)}</span>`).join(" ");
+    const wordEls = [...st.querySelectorAll(".w")];
+
+    // Reveals
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.2 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Scroll engine
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const events = $("events"), track = $("track"), sun = $("sun"), bar = $("progress"), top = $("top");
+    let ticking = false;
+    function frame() {
+      ticking = false;
+      const y = scrollY, vh = innerHeight;
+      bar.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - vh)})`;
+      top.classList.toggle("solid", y > 40);
+      sun.style.setProperty("--sun", (46 + clamp(y / vh) * 40) + "%");   // the sun sets as you scroll
+
+      if (!reduce) {
+        const sr = st.getBoundingClientRect();
+        const k = clamp((vh * 0.85 - sr.top) / (sr.height + vh * 0.3));
+        const lit = Math.round(k * wordEls.length);
+        wordEls.forEach((w, i) => w.classList.toggle("on", i < lit));
+
+        const er = events.getBoundingClientRect();
+        const p = clamp(-er.top / (er.height - vh));
+        const dist = Math.max(0, track.scrollWidth - innerWidth);
+        track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+      }
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    frame();
+
+    // Live countdown (India time)
+    const WEDDING = new Date("2027-01-24T00:00:00+05:30");
+    const pad = n => String(n).padStart(2, "0");
+    function tick() {
+      let s = Math.max(0, Math.floor((WEDDING - Date.now()) / 1000));
+      $("cd-d").textContent = pad(Math.floor(s / 86400)); s %= 86400;
+      $("cd-h").textContent = pad(Math.floor(s / 3600)); s %= 3600;
+      $("cd-m").textContent = pad(Math.floor(s / 60));
+      $("cd-s").textContent = pad(s % 60);
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Add the wedding day to the guest's calendar (.ics file)
+    $("add-cal").addEventListener("click", () => {
+      const w = EVENTS.find(e => e.name.toLowerCase() === "wedding") || {};
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Karan & Pooja//Wedding//EN", "BEGIN:VEVENT",
+        "UID:karan-pooja-wedding-20270124@karan-g5.github.io",
+        "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z",
+        "DTSTART;VALUE=DATE:20270124", "DTEND;VALUE=DATE:20270125",
+        "SUMMARY:Karan & Pooja's Wedding",
+        w.venue ? "LOCATION:" + w.venue.replace(/[,;]/g, "\\$&") : "",
+        "DESCRIPTION:https://karan-g5.github.io/marriage/invitation/v2/",
+        "END:VEVENT", "END:VCALENDAR"
+      ].filter(Boolean).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      a.download = "karan-pooja-wedding.ics";
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  </script>
+</body>
+</html>
