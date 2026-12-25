@@ -50,73 +50,6 @@ function rose(cx, cy, r, rot = 0) {
 function leaf(x, y, len, deg, w = len * 0.32) {
   return `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})" d="M0 0C${f1(len * 0.3)} ${f1(-w)} ${f1(len * 0.75)} ${f1(-w * 0.9)} ${f1(len)} 0C${f1(len * 0.75)} ${f1(w * 0.9)} ${f1(len * 0.3)} ${f1(w)} 0 0ZM${f1(len * 0.08)} 0Q${f1(len * 0.5)} ${f1(-w * 0.14)} ${f1(len * 0.9)} 0"/>`;
 }
-function bud(x, y, r, deg) {
-  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})"><path d="M0 0C${f1(-r)} ${f1(-r * 0.6)} ${f1(-r * 0.7)} ${f1(-r * 1.8)} 0 ${f1(-r * 2.2)}C${f1(r * 0.7)} ${f1(-r * 1.8)} ${f1(r)} ${f1(-r * 0.6)} 0 0Z"/>${leaf(0, 0, r * 1.4, -125, r * 0.4)}${leaf(0, 0, r * 1.4, -55, r * 0.4)}</g>`;
-}
-function smooth(pts) {
-  let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
-  for (let i = 1; i < pts.length - 1; i++) {
-    const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
-    d += ` Q${f1(pts[i][0])} ${f1(pts[i][1])} ${f1(m[0])} ${f1(m[1])}`;
-  }
-  const l = pts[pts.length - 1];
-  return d + ` L${f1(l[0])} ${f1(l[1])}`;
-}
-
-/* A floral spray running down one side flap of the envelope (dir -1 = left, 1 = right) */
-function sideFlora(W, H, dir) {
-  const cx = W / 2, cy = H / 2;
-  const half = y => cx * (1 - Math.abs(y - cy) / cy);
-  const X = (y, f) => (dir < 0 ? half(y) * f : W - half(y) * f);
-  const R = Math.min(half(cy) * 0.33, H * 0.075, 72);
-  const pts = [0.13, 0.3, 0.5, 0.7, 0.87].map(t => [X(H * t, 0.42), H * t]);
-  let s = `<path fill="none" d="${smooth(pts)}"/>`;
-  [[0.2, 1], [0.24, -1], [0.38, 1], [0.43, -1], [0.58, 1], [0.62, -1], [0.77, 1], [0.81, -1]].forEach(([t, k]) => {
-    const y = H * t, up = t < 0.5;
-    s += leaf(X(y, 0.42), y, R * (0.7 + Math.abs(0.5 - t)), up ? (k > 0 ? -38 : -142) : (k > 0 ? 38 : 142));
-  });
-  [[0.4, 0.62], [0.6, 0.26]].forEach(([t, f]) => {
-    const x = X(H * t, f), y = H * t;
-    s += `<path d="${circ(x, y, R * 0.07)}${circ(x + R * 0.16, y - R * 0.1, R * 0.06)}${circ(x - R * 0.05, y + R * 0.16, R * 0.055)}"/>`;
-  });
-  s += bud(X(H * 0.13, 0.42), H * 0.13, R * 0.22, 0) + bud(X(H * 0.87, 0.42), H * 0.87, R * 0.22, 180);
-  s += rose(X(H * 0.3, 0.42), H * 0.3, R * 0.66, 0.4) + rose(X(H * 0.7, 0.42), H * 0.7, R * 0.66, 1.3);
-  return s + rose(X(cy, 0.42), cy, R, 0.9);
-}
-/* A small vine along the bottom flap */
-function bottomFlora(W, H) {
-  const cx = W / 2, y = H - Math.min(H * 0.1, 78), r = Math.min(W * 0.09, 38);
-  let s = `<path fill="none" d="${smooth([[cx - W * 0.3, y + r * 0.5], [cx - W * 0.15, y - r * 0.2], [cx, y], [cx + W * 0.15, y - r * 0.2], [cx + W * 0.3, y + r * 0.5]])}"/>`;
-  [-0.26, -0.18, -0.1, 0.1, 0.18, 0.26].forEach((f, i) => { s += leaf(cx + W * f, y - r * 0.1, r * 0.9, (f < 0 ? 180 : 0) + (i % 2 ? 28 : -28)); });
-  return s + rose(cx - W * 0.2, y - r * 0.05, r * 0.6, 0.3) + rose(cx + W * 0.2, y - r * 0.05, r * 0.6, 1.2) + rose(cx, y, r, 0.7);
-}
-
-/* Wax seal with a pressed K & P monogram */
-function sealSVG() {
-  const N = 40, pts = [];
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2;
-    const r = 91 + Math.sin(a * 5 + 0.6) * 3.2 + Math.sin(a * 9 + 2) * 2.2 + (i % 2 ? 2.4 : -1.2);
-    pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-  }
-  const mid = (p, q) => `${f1((p[0] + q[0]) / 2)} ${f1((p[1] + q[1]) / 2)}`;
-  const d = `M${mid(pts[N - 1], pts[0])}` + pts.map((p, i) => ` Q${f1(p[0])} ${f1(p[1])} ${mid(p, pts[(i + 1) % N])}`).join("") + "Z";
-  const g = CONFIG.groom.trim()[0] || "K", b = CONFIG.bride.trim()[0] || "P";
-  return `<svg viewBox="-100 -100 200 200">
-    <path d="${d}" fill="url(#g-wax)" />
-    <path d="${d}" fill="none" stroke="#b8975f" stroke-width="1.5" opacity=".6" />
-    <circle r="69" fill="none" stroke="#c2a170" stroke-width="3" opacity=".75" />
-    <circle r="66" fill="url(#g-wax)" stroke="#fffaf0" stroke-width="1.2" />
-    <circle r="60" fill="none" stroke="#c4a473" stroke-width="1.6" stroke-dasharray=".1 5.2" stroke-linecap="round" />
-    <g filter="url(#f-press)" font-family="Pinyon Script, cursive" text-anchor="middle" fill="#c39f68">
-      <text x="-21" y="18" font-size="70">${esc(g)}</text>
-      <text x="1" y="9" font-size="30" fill="#b48f58">&amp;</text>
-      <text x="24" y="25" font-size="70">${esc(b)}</text>
-    </g>
-    <ellipse cx="-34" cy="-48" rx="30" ry="12" fill="#fff" opacity=".35" transform="rotate(-32 -34 -48)" />
-  </svg>`;
-}
-
 /* Hanging jhumka-style ornament: chain, rosette, gold dome, pearl strands */
 function jhumka(L) {
   const cx = 23, ry = L + 12, top = ry + 10, rim = top + 30;
@@ -219,7 +152,6 @@ const ART = {
 };
 
 /* ---------------- Render the static artwork ---------------- */
-$("seal").innerHTML = sealSVG();
 $("ganesha").innerHTML = ganeshaSVG();
 $("mandala").innerHTML = mandalaSVG();
 $("apex").innerHTML = kalashSVG();
@@ -248,37 +180,7 @@ $("events").innerHTML = EVENTS.map(e => {
   </article>`;
 }).join("");
 
-/* ---------------- Build the envelope for the current screen size ---------------- */
-const envelope = $("envelope"), card = $("env-card");
-function buildEnvelope() {
-  const W = card.clientWidth, H = card.clientHeight, cx = W / 2, cy = H / 2;
-  const open = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
-  const face = n => card.querySelector(`.flap-${n} .face`);
-  const emboss = art => `<g filter="url(#f-emboss)" fill="#6a1626" fill-opacity=".5" stroke="#8a2232" stroke-width="1.5">${art}</g>`;
-  const gold = art => `<div class="glow">${open}<g filter="url(#f-glow)" fill="url(#g-gold)" fill-opacity=".3" stroke="#f3d79a" stroke-width="1.3">${art}</g></svg></div>`;
-  ["left", "right"].forEach(side => {
-    const art = sideFlora(W, H, side === "left" ? -1 : 1);
-    const edge = side === "left" ? `M0 0L${cx} ${cy}L0 ${H}` : `M${W} 0L${cx} ${cy}L${W} ${H}`;
-    face(side).innerHTML = `${open}<defs><filter id="sh-${side}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter></defs>
-      <path d="${edge}" fill="none" stroke="#0b0103" stroke-opacity=".75" stroke-width="26" filter="url(#sh-${side})" />${emboss(art)}</svg>${gold(art)}`;
-  });
-  const bArt = bottomFlora(W, H);
-  face("bottom").innerHTML = `${open}${emboss(bArt)}<path d="M0 ${H}L${cx} ${cy}L${W} ${H}" fill="none" stroke="url(#g-gold)" stroke-width="4" /></svg>${gold(bArt)}`;
-  face("top").innerHTML = `${open}<path d="M0 0L${cx} ${cy}L${W} 0" fill="none" stroke="url(#g-gold)" stroke-width="4" /></svg>`;
-  const seams = $("seams");
-  seams.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  seams.innerHTML = `<defs><radialGradient id="g-seam"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95" /><stop offset="1" stop-color="#ffcf7a" stop-opacity="0" /></radialGradient></defs>
-    <g fill="none" stroke="#ffe9b8" stroke-width="2.5" filter="url(#f-glow)"><path d="M0 0L${cx} ${cy}L${W} 0" /><path d="M0 ${H}L${cx} ${cy}L${W} ${H}" /></g>
-    <circle cx="${cx}" cy="${cy}" r="${f1(Math.min(W, H) * 0.32)}" fill="url(#g-seam)" />`;
-}
-buildEnvelope();
-let resizeT;
-addEventListener("resize", () => {
-  clearTimeout(resizeT);
-  resizeT = setTimeout(() => { if (!envelope.classList.contains("lit")) buildEnvelope(); }, 200);
-});
-
-envelope.style.touchAction = "none";
+const envelope = $("envelope");
 
 /* ---------------- Auto-scroll ---------------- */
 const AutoScroll = (() => {
@@ -300,93 +202,6 @@ const AutoScroll = (() => {
     if (on && !(e.target.closest && e.target.closest("#auto"))) stop();
   }, { passive: true }));
   return { stop };
-})();
-
-/* ---------------- Music: your own file, or a soft tanpura + santoor ---------------- */
-const Music = (() => {
-  const btn = $("music");
-  let ac, bus, master, timer, audio, on = false, nextT = 0, beat = 0, note = 4;
-  const SA = 146.83; // D
-  const DRONE = [SA * 0.75, SA * 2, SA * 2, SA]; // Pa, Sa', Sa', Sa
-  const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.26, 739.99, 880]; // raag Bhupali
-  function setup() {
-    if (CONFIG.music) { audio = new Audio(CONFIG.music); audio.loop = true; audio.volume = 0.7; return; }
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    ac = new AC();
-    master = ac.createGain(); master.gain.value = 0;
-    const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
-    const verb = ac.createConvolver(); verb.buffer = impulse(3.4, 2.4);
-    const wet = ac.createGain(); wet.gain.value = 0.5; verb.connect(wet); wet.connect(master);
-    bus = ac.createGain(); bus.connect(master); bus.connect(verb);
-  }
-  function impulse(sec, decay) {
-    const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(2, len, ac.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
-    return b;
-  }
-  function env(g, t, peak, attack, decay) {
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + attack);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-  }
-  function tanpura(f, t) {
-    const g = ac.createGain(), lp = ac.createBiquadFilter();
-    lp.type = "lowpass"; lp.Q.value = 7;
-    lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(420, t + 3.6);
-    env(g, t, 0.045, 0.05, 5.2);
-    [1, 1.0035].forEach(m => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f * m; o.connect(lp); o.start(t); o.stop(t + 5.3); });
-    lp.connect(g); g.connect(bus);
-  }
-  function pluck(f, t, v) {
-    [[1, "triangle", 1, 2.6], [2, "sine", 0.35, 1.6], [3.01, "sine", 0.12, 0.9]].forEach(([m, type, k, dec]) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = type; o.frequency.value = f * m;
-      env(g, t, v * k, 0.006, dec); o.connect(g); g.connect(bus); o.start(t); o.stop(t + dec + 0.05);
-    });
-  }
-  function bell(t) { // a temple bell as the envelope opens
-    [[1, 0.08, 7], [2.76, 0.045, 4.5], [5.4, 0.026, 2.8], [8.93, 0.014, 1.8], [1.5, 0.022, 3.5]].forEach(([m, v, dec]) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = "sine"; o.frequency.value = 587.33 * m;
-      env(g, t, v, 0.004, dec); o.connect(g); g.connect(bus); o.start(t); o.stop(t + dec + 0.05);
-    });
-  }
-  function schedule() {
-    while (nextT < ac.currentTime + 0.8) {
-      if (beat % 2 === 0) tanpura(DRONE[(beat / 2) % 4], nextT);
-      if (beat > 6 && Math.random() < 0.55) {
-        note = Math.max(0, Math.min(SCALE.length - 1, note + [-2, -1, -1, 0, 1, 1, 2][(Math.random() * 7) | 0]));
-        pluck(SCALE[note], nextT, 0.05);
-        if (Math.random() < 0.18) pluck(SCALE[Math.min(SCALE.length - 1, note + 1)], nextT + 0.15, 0.03);
-      }
-      nextT += 0.6; beat++;
-    }
-  }
-  function play(withBell) {
-    if (!ac && !audio) setup();
-    if (audio) audio.play().catch(() => {});
-    else if (ac) {
-      ac.resume();
-      const t = ac.currentTime;
-      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0.9, t, 0.8);
-      if (withBell) bell(t + 0.05);
-      nextT = t + (withBell ? 1.6 : 0.1);
-      clearInterval(timer); timer = setInterval(schedule, 200); schedule();
-    } else return;
-    on = true; btn.setAttribute("aria-pressed", "true");
-  }
-  function stop() {
-    if (audio) audio.pause();
-    if (ac) { master.gain.setTargetAtTime(0, ac.currentTime, 0.25); clearInterval(timer); setTimeout(() => { if (!on) ac.suspend(); }, 1200); }
-    on = false; btn.setAttribute("aria-pressed", "false");
-  }
-  btn.addEventListener("click", () => (on ? stop() : play(false)));
-  let wasOn = false;
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { wasOn = on; if (on) stop(); } else if (wasOn) play(false);
-  });
-  return { start: withBell => play(withBell) };
 })();
 
 /* ---------------- Falling rose petals and gold dust ---------------- */
@@ -467,42 +282,18 @@ function startReveals() {
   });
 }
 
-/* ---------------- Opening ---------------- */
+/* ---------------- Opening: envelope.js plays the envelope, then calls this ---------------- */
 let opened = false;
-function sparkBurst() {
-  for (let i = 0; i < 24; i++) {
-    const s = document.createElement("span");
-    s.className = "seal-spark";
-    card.appendChild(s);
-    const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 170, k = 0.6 + Math.random() * 1.8;
-    s.animate([
-      { transform: `translate(0, 0) scale(${k})`, opacity: 1 },
-      { transform: `translate(${f1(Math.cos(a) * d)}px, ${f1(Math.sin(a) * d)}px) scale(0)`, opacity: 0 }
-    ], { duration: 900 + Math.random() * 700, delay: 140 + Math.random() * 140, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" })
-      .onfinish = () => s.remove();
-  }
-}
 function finishOpen() {
+  if (opened) return;
+  opened = true;
   document.body.classList.remove("locked");
   document.body.classList.add("opened");
   scrollTo(0, 0);
   startReveals();
   Petals.start(true);
-  setTimeout(() => envelope.remove(), 1300);
 }
-function openInvite() {
-  if (opened) return;
-  opened = true;
-  Music.start(true);
-  if (reduce) { envelope.classList.add("done"); finishOpen(); return; }
-  envelope.classList.add("lit");
-  sparkBurst();
-  setTimeout(() => envelope.classList.add("opening"), 420);
-  setTimeout(() => envelope.classList.add("flashing"), 2250);
-  setTimeout(() => { envelope.classList.add("done"); finishOpen(); }, 2950);
-}
-card.addEventListener("click", openInvite);
-card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
+window.inviteOpened = finishOpen;
 
 /* ---------------- Save the date: scratch the gold heart ---------------- */
 (() => {
@@ -655,6 +446,5 @@ $("share").addEventListener("click", async () => {
 
 /* ?open skips the envelope (handy for previews) */
 const params = new URLSearchParams(location.search);
-if (params.has("open")) { opened = true; envelope.remove(); finishOpen(); }
-else if (params.has("demo")) setTimeout(openInvite, Number(params.get("demo")) || 2800);
+if (params.has("open")) { envelope.remove(); finishOpen(); }
 })();
