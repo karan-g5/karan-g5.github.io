@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Karan &amp; Pooja · Wedding Invitation</title>
+  <meta name="description" content="Together with their families, Karan &amp; Pooja invite you to celebrate their wedding." />
+  <meta name="theme-color" content="#6e141a" />
+  <meta property="og:title" content="Karan &amp; Pooja · Wedding Invitation" />
+  <meta property="og:description" content="Together with their families, Karan &amp; Pooja invite you to celebrate their wedding." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- ===== Opening: carved palace doors (drawn by art.js, opened by app.js) ===== -->
+  <div class="doors" id="doors">
+    <div class="dr-behind"></div>
+    <div class="dr-light"></div>
+    <div class="dr-stage">
+      <div class="dr-door dr-l"><canvas></canvas><div class="dr-edge"></div><div class="dr-knock"></div></div>
+      <div class="dr-door dr-r"><canvas></canvas><div class="dr-edge"></div><div class="dr-knock"></div></div>
+    </div>
+    <div class="dr-plaque" aria-hidden="true"><span class="dr-bless" lang="hi"></span><span class="dr-names"></span></div>
+    <button class="pill dr-open" type="button">Open invitation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5 8 12.5 12 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <!-- ===== Hero: the card on a collage of fabrics ===== -->
+  <header class="hero pre" id="top">
+    <canvas class="hero-bg" aria-hidden="true"></canvas>
+    <canvas class="hero-fg" aria-hidden="true"></canvas>
+    <div class="hero-card">
+      <p class="hc-mono" aria-hidden="true"></p>
+      <p class="hc-eyebrow">Together with their families</p>
+      <h1 class="hc-names"></h1>
+      <p class="hc-invite">Invite you to celebrate<br />their wedding</p>
+      <div class="hc-rule" aria-hidden="true"><i></i></div>
+      <p class="hc-date"></p>
+      <p class="hc-city"></p>
+    </div>
+    <a class="pill explore" href="#note">Explore the invitation <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4 8.5 8 12.5 12 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </header>
+
+  <main>
+    <!-- A note from the couple -->
+    <section class="note" id="note">
+      <div class="note-art rv"></div>
+      <p class="eyebrow rv">A note from us</p>
+      <h2 class="rv">With our families,<em>with all our hearts</em></h2>
+      <p class="note-text rv"></p>
+      <p class="sign rv"></p>
+    </section>
+
+    <!-- A photo of the two of you (or a strip of embroidery until one is added) -->
+    <figure class="photo" id="photo"></figure>
+
+    <!-- The celebrations -->
+    <section class="celebrate" id="celebrate">
+      <p class="eyebrow rv" id="celebrate-dates"></p>
+      <h2 class="rv">Wedding celebrations</h2>
+      <div class="orn rv" aria-hidden="true"><i></i></div>
+      <div class="days" id="days"></div>
+      <p class="tz rv" id="tz"></p>
+      <button class="pill pill-light rv" type="button" id="add-cal">Add wedding to calendar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+
+    <!-- The venue -->
+    <section class="venue" id="venue">
+      <figure class="venue-pic" id="venue-pic"></figure>
+      <div class="venue-text">
+        <p class="eyebrow rv">The wedding venue</p>
+        <h2 class="rv" id="venue-name"></h2>
+        <p class="venue-city rv" id="venue-city"></p>
+        <p class="venue-note rv" id="venue-note"></p>
+        <a class="pill pill-line rv" id="venue-map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.6a4.5 4.5 0 0 0-9 0c0 3.4 4.5 7.6 4.5 7.6Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.9" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span></span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown" id="countdown">
+      <div class="cd-art rv"></div>
+      <p class="eyebrow rv" id="cd-date"></p>
+      <h2 class="rv" id="cd-title">Until we say our vows</h2>
+      <div class="cd-grid rv" role="timer" aria-live="off">
+        <div class="cd-cell"><b id="cd-d">0</b><span>Days</span></div>
+        <div class="cd-cell"><b id="cd-h">00</b><span>Hours</span></div>
+        <div class="cd-cell"><b id="cd-m">00</b><span>Minutes</span></div>
+        <div class="cd-cell"><b id="cd-s">00</b><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp" id="rsvp">
+      <p class="eyebrow rv" id="rsvp-by">RSVP</p>
+      <h2 class="rv">Kindly reply</h2>
+      <p class="rsvp-sub rv">Let us know if you'll be celebrating with us.</p>
+      <form class="rsvp-form rv" id="rsvp-form" novalidate>
+        <label class="fl" for="rs-name">Your name</label>
+        <input id="rs-name" name="name" type="text" autocomplete="name" required />
+        <fieldset>
+          <legend class="fl">Will you be joining us?</legend>
+          <label class="opt"><input type="radio" name="coming" value="yes" required /><span>Joyfully accepts</span></label>
+          <label class="opt"><input type="radio" name="coming" value="no" /><span>Regretfully declines</span></label>
+        </fieldset>
+        <div class="rs-guests" hidden>
+          <label class="fl" for="rs-count">How many of you are coming?</label>
+          <select id="rs-count" name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </div>
+        <label class="fl" for="rs-msg">A note for the couple <span class="opt-tag">(optional)</span></label>
+        <textarea id="rs-msg" name="message" rows="3"></textarea>
+        <p class="rs-err" id="rs-err" role="alert"></p>
+        <button class="pill pill-plum" type="submit">Send reply on WhatsApp</button>
+      </form>
+      <div class="rsvp-done" id="rsvp-done" hidden>
+        <p class="rsvp-thanks"></p>
+        <button class="pill pill-line" type="button" id="rs-again">Change my reply</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-art rv"></div>
+    <p class="foot-names rv"></p>
+    <p class="foot-date rv"></p>
+    <button class="pill pill-line rv" type="button" id="share">Share this invitation</button>
+  </footer>
+
+  <script>
+    // ================= EDIT YOUR DETAILS HERE =================
+    // Leave a field as "" to hide it. Dates are "YYYY-MM-DD"; times are shown as written.
+    const CONFIG = {
+      groom: "Karan",
+      bride: "Pooja",
+      weddingDate: "2027-01-24",
+      weddingTime: "",            // e.g. "7:30 PM" (also used for the countdown)
+      city: "",                   // e.g. "Jaipur, Rajasthan"
+      venue: "",                  // e.g. "Kesar Mahal"
+      venueNote: "",              // a line about the venue, e.g. "Both days take place at Kesar Mahal."
+      mapLink: "",                // a Google Maps link to the venue
+      rsvpBy: "",                 // e.g. "2027-01-10"
+      whatsapp: "",               // RSVPs go to this number (with country code, e.g. "919800000000")
+      blessing: "॥ श्री गणेशाय नमः ॥", // shown on the doors; "" to hide
+      note: "Our families are coming together for days of music, laughter, good food and the rituals we grew up with, and it wouldn't feel complete without you. Come celebrate with us as we begin our life together.",
+      photos: { couple: "", venue: "" } // put image files next to this page and write their names here
+    };
+    // art: haldi · mehendi · sangeet · wedding
+    const EVENTS = [
+      { name: "Haldi", date: "", time: "", venue: "", art: "haldi" },
+      { name: "Mehendi", date: "", time: "", venue: "", art: "mehendi" },
+      { name: "Sangeet", date: "", time: "", venue: "", art: "sangeet" },
+      { name: "Wedding ceremony", date: "2027-01-24", time: "", venue: "", art: "wedding" }
+    ];
+    // ===========================================================
+  </script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
