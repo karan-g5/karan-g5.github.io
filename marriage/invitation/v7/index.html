@@ -25,6 +25,25 @@
   <link rel="preload" href="img/cover.webp" as="image" />
   <link rel="stylesheet" href="../v6/opening.css" />
   <link rel="stylesheet" href="envelope.css" />
+  <style>
+    .closing { position: relative; color: #ffedce; }
+    /* Cover the printed countdown between the heading and gold flourish.
+       Feather the edges into the original 1024 × 1536 artwork. */
+    .closing-clock {
+      position: absolute;
+      inset: 78.6% 0 auto;
+      height: 15.2%;
+      padding-top: 2cqw;
+      background: linear-gradient(#500112, #490111);
+      mask-image: linear-gradient(transparent, black 9% 94%, transparent),
+                  linear-gradient(90deg, transparent, black 14% 86%, transparent);
+      mask-composite: intersect;
+    }
+    .closing-clock .grid { margin: 0 10%; }
+    .closing-clock .num { font-size: 8.5cqw; }
+    .closing-clock .lbl { margin-top: .35em; letter-spacing: .06em; }
+    .closing-clock .note { margin-top: 2.7cqw; font-size: 3.9cqw; }
+  </style>
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
@@ -69,31 +88,17 @@
         alt="Wedding celebrations: Haldi on 22 January 2027 at home, Girad; Reception on 25 January 2027 at Pandhare Lawn, Girad" />
     </section>
 
-    <section class="vows">
-      <div class="timer rv">
-        <time datetime="2027-01-24T10:48:00+05:30">24 January 2027</time>
-        <h2>Until we say our vows</h2>
+    <section class="closing rv">
+      <img class="pic" src="img/closing.webp" width="1024" height="1536" loading="lazy"
+        alt="An invitation from our hearts. With love, the Bobade Family invites you to celebrate the wedding of Karan &amp; Pooja. Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special. 24 January 2027. Until we say our vows." />
+      <div class="closing-clock">
         <div class="grid" role="timer" aria-live="off">
           <div class="cell"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
           <div class="cell"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
           <div class="cell"><span class="num" id="m">--</span><span class="lbl">Minutes</span></div>
           <div class="cell"><span class="num" id="s">--</span><span class="lbl">Seconds</span></div>
         </div>
-        <p class="note" id="note">Varmala · 10:48 am IST</p>
-        <div class="ornament" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="family">
-      <div class="message rv">
-        <h2 class="eyebrow">An invitation from our hearts</h2>
-        <p class="signature">With love,<br><strong>The Bobade Family</strong></p>
-        <div class="ornament" aria-hidden="true"></div>
-        <p>Invites you to celebrate the wedding of<br>
-          <strong class="names">Karan &amp; Pooja</strong>
-        </p>
-        <p>Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special.</p>
-        <div class="ornament" aria-hidden="true"></div>
+        <p class="note" id="note">Varmala · <time datetime="2027-01-24T10:48:00+05:30">10:48 am IST</time></p>
       </div>
     </section>
   </main>
@@ -112,7 +117,7 @@
     }
 
     /* ---------- countdown to the Varmala: 24 Jan 2027, 10:48 am IST ---------- */
-    const target = Date.parse(document.querySelector(".timer time").dateTime);
+    const target = Date.parse(document.querySelector(".closing-clock time").dateTime);
     const out = ["d", "h", "m", "s"].map(id => document.getElementById(id));
     const pad = n => String(n).padStart(2, "0");
     function tick() {
