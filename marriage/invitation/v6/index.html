@@ -22,8 +22,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" href="img/cover.webp" as="image" />
+  <link rel="stylesheet" href="opening.css" />
 </head>
 <body>
+  <dialog class="cover doors" aria-label="Karan and Pooja’s wedding invitation">
+    <button type="button">
+      <span class="left"></span>
+      <span class="right"></span>
+      <span class="hint">Tap to open</span>
+    </button>
+  </dialog>
+  <script src="opening.js"></script>
   <canvas id="petals" aria-hidden="true"></canvas>
   <main>
     <section class="hero">
@@ -154,7 +164,7 @@
       return c;
     });
 
-    const count = reduce ? 0 : Math.round(Math.min(16, Math.max(7, innerWidth / 70)));
+    const count = reduce ? 0 : Math.round(Math.min(20, Math.max(9, innerWidth / 56)));
     const rnd = (a, b) => a + Math.random() * (b - a);
     function petal(p, first) {
       p.x = rnd(-20, W + 20);
