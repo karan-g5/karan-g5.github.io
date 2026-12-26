@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <noscript><style>.envelope{display:none!important}body.locked{overflow:auto;height:auto}.reveal{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
+  <noscript><style>.opening{display:none!important}body.locked{overflow:auto;height:auto}.reveal{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
 </head>
 <body class="locked">
 
@@ -34,12 +34,14 @@
 
   <canvas id="petals" aria-hidden="true"></canvas>
 
-  <!-- ===== Opening: the velvet envelope ===== -->
-  <div class="envelope" id="envelope">
-    <canvas id="env-canvas" aria-hidden="true"></canvas>
-    <button class="env-tap" id="env-tap" type="button" aria-label="Open the invitation"></button>
-    <p class="env-hint" aria-hidden="true">Tap to open</p>
-    <div class="env-flash" aria-hidden="true"></div>
+  <!-- ===== Opening: the palace doors (drawn by opening.js) ===== -->
+  <div class="opening" id="opening">
+    <div class="op-world"><div class="op-wall"></div><div class="op-stage"></div></div>
+    <canvas class="op-fx" aria-hidden="true"></canvas>
+    <div class="op-beam" aria-hidden="true"></div>
+    <button class="op-tap" type="button" aria-label="Open the invitation"></button>
+    <p class="op-hint" aria-hidden="true">Tap to open</p>
+    <div class="op-flash" aria-hidden="true"></div>
   </div>
 
   <main id="main">
@@ -167,6 +169,6 @@
     // ===========================================================
   </script>
   <script src="app.js"></script>
-  <script src="envelope.js"></script>
+  <script src="opening.js"></script>
 </body>
 </html>

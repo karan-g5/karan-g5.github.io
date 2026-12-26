@@ -180,7 +180,7 @@ $("events").innerHTML = EVENTS.map(e => {
   </article>`;
 }).join("");
 
-const envelope = $("envelope");
+const opening = $("opening");
 
 /* ---------------- Auto-scroll ---------------- */
 const AutoScroll = (() => {
@@ -282,7 +282,7 @@ function startReveals() {
   });
 }
 
-/* ---------------- Opening: envelope.js plays the envelope, then calls this ---------------- */
+/* ---------------- Opening: opening.js plays the doors, then calls this ---------------- */
 let opened = false;
 function finishOpen() {
   if (opened) return;
@@ -444,7 +444,7 @@ $("share").addEventListener("click", async () => {
   } catch (_) { /* share sheet dismissed */ }
 });
 
-/* ?open skips the envelope (handy for previews) */
+/* ?open skips the opening (handy for previews) */
 const params = new URLSearchParams(location.search);
-if (params.has("open")) { envelope.remove(); finishOpen(); }
+if (params.has("open")) { opening.remove(); finishOpen(); }
 })();
