@@ -54,15 +54,15 @@ function leaf(x, y, len, deg, w = len * 0.32) {
 function jhumka(L) {
   const cx = 23, ry = L + 12, top = ry + 10, rim = top + 30;
   let s = `<svg viewBox="0 0 46 ${L + 104}" width="46" height="${L + 104}">`;
-  s += `<line x1="${cx}" y1="0" x2="${cx}" y2="${L}" stroke="#d4a24c" stroke-width="1.4" stroke-dasharray="4 3" />`;
+  s += `<line x1="${cx}" y1="0" x2="${cx}" y2="${L}" stroke="#c39443" stroke-width="1.4" stroke-dasharray="4 3" />`;
   for (let y = 12; y < L; y += 22) s += `<circle cx="${cx}" cy="${y}" r="2.3" fill="url(#g-pearl)" />`;
   for (let i = 0; i < 8; i++) s += `<ellipse cx="${cx}" cy="${ry - 7}" rx="3.3" ry="7" fill="url(#g-gold)" transform="rotate(${i * 45} ${cx} ${ry})" />`;
-  s += `<circle cx="${cx}" cy="${ry}" r="4" fill="#8e2232" stroke="#f3d79a" stroke-width="1" />`;
+  s += `<circle cx="${cx}" cy="${ry}" r="4" fill="#8e2232" stroke="#e9cd8c" stroke-width="1" />`;
   s += `<path d="M${cx - 18} ${rim}C${cx - 18} ${top + 4} ${cx - 6} ${top} ${cx} ${top}C${cx + 6} ${top} ${cx + 18} ${top + 4} ${cx + 18} ${rim}Z" fill="url(#g-gold)" stroke="#8e6224" stroke-width=".8" />`;
   s += `<path d="M${cx - 12} ${rim - 7}Q${cx} ${rim - 15} ${cx + 12} ${rim - 7}M${cx - 8} ${rim - 15}Q${cx} ${rim - 20} ${cx + 8} ${rim - 15}" fill="none" stroke="#8e6224" stroke-width=".8" />`;
-  s += `<rect x="${cx - 20}" y="${rim}" width="40" height="3.6" rx="1.8" fill="#f3d79a" />`;
+  s += `<rect x="${cx - 20}" y="${rim}" width="40" height="3.6" rx="1.8" fill="#d8b15f" />`;
   [2, 3, 4, 3, 2].forEach((n, i) => { for (let k = 0; k < n; k++) s += `<circle cx="${cx - 16 + i * 8}" cy="${rim + 9 + k * 7}" r="2.7" fill="url(#g-pearl)" />`; });
-  s += `<path d="M${cx} ${rim + 38}q5 7 0 12q-5 -5 0 -12z" fill="#7a1424" stroke="#f3d79a" stroke-width=".8" />`;
+  s += `<path d="M${cx} ${rim + 38}q5 7 0 12q-5 -5 0 -12z" fill="#7a1424" stroke="#d8b15f" stroke-width=".8" />`;
   return s + "</svg>";
 }
 
@@ -91,11 +91,11 @@ function ganeshaSVG() {
     L("M112 126C112 142 112 154 118 162C121 166 125 168 128 166", "thick"),
     L("M90 142Q100 146 110 140"), L("M92 156Q101 161 112 154"),
     L("M112 127C122 132 126 142 122 152C118 146 115 138 110 134"), L("M88 127C82 130 80 136 82 140C85 137 87 134 90 133"),
-    F(circ(88.5, 93.5, 1.6), "#f3d79a"), F(circ(111.5, 93.5, 1.6), "#f3d79a"), F(circ(100, 87.5, 2.2), "#f3d79a")
+    F(circ(88.5, 93.5, 1.6), "#a87a2e"), F(circ(111.5, 93.5, 1.6), "#a87a2e"), F(circ(100, 87.5, 2.2), "#9a3040")
   ].join("");
 }
 function mandalaSVG() {
-  let s = `<g fill="none" stroke="#e6bf72" stroke-width=".8"><circle r="96" stroke-opacity=".45" /><circle r="62" stroke-opacity=".55" />`;
+  let s = `<g fill="none" stroke="#b8893a" stroke-width=".8"><circle r="96" stroke-opacity=".45" /><circle r="62" stroke-opacity=".55" />`;
   s += `<circle r="88" stroke-width="1.8" stroke-dasharray=".1 5.5" stroke-linecap="round" />`;
   for (let i = 0; i < 16; i++) s += `<path d="M0 -64C10 -74 10 -82 0 -88C-10 -82 -10 -74 0 -64Z" transform="rotate(${i * 22.5})" />`;
   for (let i = 0; i < 16; i++) s += `<path d="M0 -66C5 -72 5 -76 0 -80" stroke-opacity=".5" transform="rotate(${i * 22.5 + 11.25})" />`;
@@ -204,11 +204,11 @@ const AutoScroll = (() => {
   return { stop };
 })();
 
-/* ---------------- Falling rose petals and gold dust ---------------- */
+/* ---------------- Falling blush petals and gold dust ---------------- */
 const Petals = (() => {
   const cv = $("petals"), ctx = cv.getContext("2d");
   let W = 0, H = 0, items = [], running = false, last = 0;
-  const shades = [["#b8394b", "#7a1426"], ["#c9576a", "#8c1f2e"], ["#a52a3d", "#5e0f1c"]];
+  const shades = [["#f2c6bf", "#d9928b"], ["#f6d8d1", "#e4aaa2"], ["#ecb8af", "#cf8179"], ["#f8e3cf", "#e6bf98"]];
   function resize() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function make(burst) {
     const gold = Math.random() < 0.4;
@@ -223,12 +223,12 @@ const Petals = (() => {
   function draw(p) {
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
     if (p.gold) {
-      ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(p.f)); ctx.fillStyle = "#f3d79a";
+      ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(p.f)); ctx.fillStyle = "#d1a654";
       ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill();
     } else {
       ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.f))); // flutter as it turns
       const g = ctx.createLinearGradient(-p.s, 0, p.s, 0); g.addColorStop(0, p.c[0]); g.addColorStop(1, p.c[1]);
-      ctx.globalAlpha = 0.72; ctx.fillStyle = g;
+      ctx.globalAlpha = 0.85; ctx.fillStyle = g;
       ctx.beginPath(); ctx.moveTo(0, -p.s);
       ctx.bezierCurveTo(p.s * 0.9, -p.s * 0.6, p.s * 0.8, p.s * 0.7, 0, p.s);
       ctx.bezierCurveTo(-p.s * 0.8, p.s * 0.7, -p.s * 0.9, -p.s * 0.6, 0, -p.s); ctx.fill();
@@ -282,7 +282,7 @@ function startReveals() {
   });
 }
 
-/* ---------------- Opening: opening.js plays the doors, then calls this ---------------- */
+/* ---------------- Opening: opening.js plays the arches, then calls this ---------------- */
 let opened = false;
 function finishOpen() {
   if (opened) return;
@@ -340,8 +340,8 @@ window.inviteOpened = finishOpen;
     frame.setAttribute("viewBox", `0 0 ${W + 24} ${H + 24}`);
     frame.innerHTML =
       `<path d="${toD(heartPts(W + 16, H + 16, 1, 4))}" fill="none" stroke="url(#g-gold)" stroke-width="2.5" />` +
-      `<path d="${toD(heartPts(W, H, 1, 12))}" fill="none" stroke="#f3d79a" stroke-width="1" opacity=".7" />` +
-      `<path d="${toD(heartPts(W, H, 0.93, 12))}" fill="none" stroke="#f3d79a" stroke-width="2.4" stroke-dasharray=".1 7" stroke-linecap="round" opacity=".8" />`;
+      `<path d="${toD(heartPts(W, H, 1, 12))}" fill="none" stroke="#c9a052" stroke-width="1" opacity=".7" />` +
+      `<path d="${toD(heartPts(W, H, 0.93, 12))}" fill="none" stroke="#c9a052" stroke-width="2.4" stroke-dasharray=".1 7" stroke-linecap="round" opacity=".8" />`;
     const p2 = new Path2D(toD(heart));
     samples = [];
     for (let y = 6; y < H; y += 10) for (let x = 6; x < W; x += 10) if (ctx.isPointInPath(p2, x * dpr, y * dpr)) samples.push([x, y]);
@@ -366,7 +366,7 @@ window.inviteOpened = finishOpen;
     done = true;
     box.classList.add("revealed", "touched");
     if (reduce) return;
-    const colors = ["#f3d79a", "#e6bf72", "#fbecc6", "#c9576a", "#b8394b"];
+    const colors = ["#d8b15f", "#c39443", "#e9cd8c", "#e3a39a", "#c97b74"];
     for (let i = 0; i < 34; i++) {
       const b = document.createElement("span"), s = 8 + Math.random() * 10;
       b.className = "burst-bit";
