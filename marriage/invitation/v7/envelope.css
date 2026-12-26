@@ -71,13 +71,53 @@
   mask-image: radial-gradient(circle, black 10%, transparent 57%);
   mix-blend-mode: screen;
 }
-.opening .seal { animation: shine 1.15s both; }
-.opening .lid { animation: lift 1.55s .48s ease-in-out both; }
-.opening .fold { animation: unfold 1.45s 1.25s ease-in-out both; }
-.opening .base { animation-delay: 1s; }
-.opening .flare { animation: bloom 2.2s .5s both; }
+
+/* A bright point and a tapered trail travel together along the seal rim. */
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 11%, #fff 1%, #fff6bd 3%, #ffa43199 6%, transparent 10%),
+    conic-gradient(transparent 54%, #ff9a2155 78%, #ffcf58 92%, #fffde9);
+  mask-image:
+    radial-gradient(circle at 50% 11%, black 2%, transparent 10%),
+    radial-gradient(closest-side, transparent 69%, black 76% 79%, transparent 84%);
+  opacity: 0;
+}
+.opening .seal::after { animation: orbit 2.1s linear both; }
+@keyframes orbit {
+  0% { opacity: 0; transform: rotate(-45deg); }
+  8%, 86% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(495deg); }
+}
+
+/* The moving band picks out the relief in the original floral paper. */
+.opening .west::after, .opening .east::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(2px);
+  background: var(--paper-texture);
+  filter: grayscale(1) brightness(3.3) contrast(2.4) brightness(.82) sepia(1) saturate(4);
+  mix-blend-mode: screen;
+  mask: radial-gradient(closest-side, transparent 28%, #0005 42%, black 62% 74%, transparent 100%)
+    center / 0% 0% no-repeat;
+  animation: gild 2.625s 1.23s ease-out both;
+}
+@keyframes gild {
+  0% { mask-size: 25% 12%; opacity: 0; }
+  18%, 74% { opacity: 1; }
+  100% { mask-size: 240% 170%; opacity: 0; }
+}
+.opening .seal { animation: shine 2.325s both; }
+.opening .lid { animation: lift 2.175s 2.85s ease-in-out both; }
+.opening .fold { animation: unfold 2.1s 3.825s ease-in-out both; }
+.opening .base { animation-delay: 3.525s; }
+.opening .flare { animation: bloom 3s 2.925s both; }
 @keyframes shine {
-  55%, 100% { box-shadow: 0 0 30px #fff7ba, 0 0 80px #ff9c00; filter: brightness(1.35); }
+  35%, 90% { box-shadow: 0 0 8px #fff7ba, 0 0 26px #ff9c00; }
 }
 @keyframes lift { to { transform: rotateX(104deg); } }
 @keyframes unfold { to { transform: var(--turn); } }
@@ -86,10 +126,4 @@
   45% { opacity: 1; }
   65% { opacity: .95; }
   100% { opacity: 0; transform: scale(2.5) rotate(25deg); }
-}
-.opening .west::before, .opening .east::before {
-  animation: illuminate 1.9s ease-in-out both;
-}
-@keyframes illuminate {
-  45% { filter: brightness(2) sepia(.52) saturate(1.4); }
 }
