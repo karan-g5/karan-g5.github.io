@@ -35,10 +35,10 @@
   height: calc(81 * var(--unit));
   background: radial-gradient(ellipse 35% 4% at 49% 96%, #59361969, transparent);
 }
-.portrait::before {
-  content: "";
+.silk {
   position: absolute;
   inset: 14%;
+  overflow: hidden;
   border-radius: 50%;
   background: url(img/paper.svg), radial-gradient(ellipse at 32% 24%, #bd3425, #99191e 60%, #851020);
   background-blend-mode: overlay;
@@ -87,22 +87,58 @@
   .cover[open] ~ main .hero:not(.revealed) {
     --visibility: 0;
     --soften: blur(1.2cqw);
-    --radius: 0%;
     --wipe: 100%;
   }
   .blessing, .portrait, .announcement p, .announcement h1, .wedding-place, .blossom {
     opacity: var(--visibility, 1);
   }
-  .hero.revealed :is(.blessing, .portrait, .portrait img, .announcement p, h1, .wedding-place, .blossom),
-  .hero.revealed .portrait::before {
+  .hero.revealed :is(.blessing, .portrait, .portrait img, .announcement p, h1, .wedding-place, .blossom) {
     transition-property: opacity, filter, clip-path, mask-position;
     transition-duration: 1s;
     transition-timing-function: ease-out;
     transition-delay: var(--delay, 0s);
   }
   .blessing, .announcement h1, .wedding-place, .blossom { filter: var(--soften, none); }
-  .portrait::before {
-    clip-path: circle(var(--radius, 90%) at 75% 33%);
+  /* Feather the leading edge of the silk. Inline masks also work in local file previews. */
+  .hero.revealed .silk {
+    --breeze: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'>\
+      <filter id='soft'><feGaussianBlur stdDeviation='2.4'/></filter>\
+      <g fill='white' filter='url(%23soft)'>\
+        <path opacity='.28' d='M138-12C174 20 106 15 105 36S163 41 132 65S116 92 147 112H312V-12Z'/>\
+        <path opacity='.55' d='M125-12C191 25 112 27 127 45S169 52 135 79Q116 96 153 112H312V-12Z'/>\
+        <path d='M151-12C197 20 131 31 150 48S195 57 168 82Q151 99 185 112H312V-12Z'/>\
+      </g></svg>");
+    animation: unfurl 4.2s ease-in-out, sway 9s ease-in-out infinite;
+  }
+  @keyframes unfurl {
+    from { mask: var(--breeze) left center / 300% 100% no-repeat; }
+    to { mask: var(--breeze) right center / 300% 100% no-repeat; }
+  }
+  @keyframes sway {
+    0%, 100% { transform: translate(1.5%, 0) rotate(3deg); }
+    45% { transform: translate(-1.5%, -.7%) rotate(-4deg); }
+    75% { transform: translate(.25%, .5%); }
+  }
+
+  /* Two curved folds catch the light at different speeds inside the circle. */
+  .silk::before, .silk::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(ellipse 60% 58% at 50% 0,
+      transparent 58%, #58031455 76%, #ff91604d 86%, #ffbd8060 88%, transparent 100%);
+    animation: ripple 5.6s ease-in-out infinite alternate;
+  }
+  .silk::after {
+    background: radial-gradient(ellipse 49% 62% at 50% 100%,
+      transparent 62%, #56021154 77%, #ffab6350 85%, transparent 99%);
+    animation-duration: 7.4s;
+    animation-delay: -3.2s;
+  }
+  @keyframes ripple {
+    0% { transform: translate(18%, -9%) rotate(-24deg); }
+    50% { transform: translate(-2%, 8%) rotate(-10deg); }
+    100% { transform: translate(-18%, 2%) rotate(12deg); }
   }
   .portrait img {
     --delay: .08s;
