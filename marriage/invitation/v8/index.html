@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Karan &amp; Pooja · Wedding Invitation</title>
+  <meta name="description" content="Karan &amp; Pooja invite you to celebrate their wedding on 24 January 2027 at Kamal Celebrations, Nagpur." />
+  <meta property="og:title" content="Karan &amp; Pooja · Wedding Invitation" />
+  <meta property="og:description" content="24 January 2027 · Kamal Celebrations, Nagpur" />
+  <link rel="canonical" href="https://karan-g5.github.io/marriage/invitation/v8/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://karan-g5.github.io/marriage/invitation/v8/" />
+  <meta property="og:image" content="https://karan-g5.github.io/marriage/invitation/v6/img/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="Karan &amp; Pooja · 24 January 2027 · Kamal Celebrations, Nagpur" />
+  <meta name="theme-color" content="#470312" />
+  <link rel="preload" as="image" href="img/couple.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../v6/style.css" />
+  <link rel="preload" href="img/cover.webp" as="image" />
+  <link rel="stylesheet" href="../v6/opening.css" />
+  <link rel="stylesheet" href="envelope.css" />
+  <link rel="stylesheet" href="hero.css" />
+  <style>
+    .closing { position: relative; color: #ffedce; }
+    /* Cover the printed countdown between the heading and gold flourish.
+       Feather the edges into the original 1024 × 1536 artwork. */
+    .closing-clock {
+      position: absolute;
+      inset: 78.6% 0 auto;
+      height: 15.2%;
+      padding-top: 2cqw;
+      background: linear-gradient(#500112, #490111);
+      mask-image: linear-gradient(transparent, black 9% 94%, transparent),
+                  linear-gradient(90deg, transparent, black 14% 86%, transparent);
+      mask-composite: intersect;
+    }
+    .closing-clock .grid { margin: 0 10%; }
+    .closing-clock .num { font-size: 8.5cqw; }
+    .closing-clock .lbl { margin-top: .35em; letter-spacing: .06em; }
+    .closing-clock .note { margin-top: 2.7cqw; font-size: 3.9cqw; }
+  </style>
+</head>
+<body>
+  <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
+    <button type="button">
+      <span class="fold west"></span>
+      <span class="fold east"></span>
+      <span class="fold base"></span>
+      <span class="lid"><span class="seal" aria-hidden="true"></span></span>
+      <span class="flare"></span>
+      <span class="hint">Tap to open</span>
+    </button>
+  </dialog>
+  <script src="../v6/opening.js"></script>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero" aria-labelledby="couple-names">
+      <p class="blessing">
+        <img src="img/ganesha.webp" width="303" height="360" alt="" />
+        ॥ Shree Ganeshay Namah ॥
+      </p>
+      <div class="portrait" aria-hidden="true">
+        <img src="img/couple.webp" width="923" height="1520" fetchpriority="high" alt="" />
+      </div>
+      <div class="announcement">
+        <p>Pack your bags, we’re getting married!</p>
+        <h1 id="couple-names">Karan &amp; Pooja</h1>
+      </div>
+      <p class="wedding-place">
+        <time datetime="2027-01-24">24 January 2027</time>
+        <span>at</span>
+        Kamal Celebrations, Nagpur
+      </p>
+      <img class="blossom" src="img/blossom.webp" width="234" height="230" alt="" />
+    </section>
+
+    <section class="venue">
+      <img class="pic" src="../v6/img/venue.webp" width="1400" height="793" loading="lazy" alt="The palace courtyard of the wedding venue, decorated with flowers and lamps" />
+      <div class="venue-text rv">
+        <p class="eyebrow">The wedding venue</p>
+        <h2>Kamal Celebrations</h2>
+        <p class="city">Nagpur, Maharashtra</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Kamal+Celebrations+Nagpur" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.4 7-11.6a7 7 0 0 0-14 0c0 5.2 7 11.6 7 11.6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          View Location
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="schedule-art">
+      <img class="pic rv" src="img/schedule.webp" width="1536" height="1024" loading="lazy"
+        alt="Wedding schedule: Varaat at 9 am, Varmala at 10:48 am, Saptapadi at 3 pm and Pathavani at 5 pm." />
+    </section>
+
+    <section class="celebrations">
+      <img class="pic" src="img/celebrations.webp" width="1024" height="1333" loading="lazy"
+        alt="Wedding celebrations: Haldi on 22 January 2027 at home, Girad; Reception on 25 January 2027 at Pandhare Lawn, Girad" />
+    </section>
+
+    <section class="closing rv">
+      <img class="pic" src="img/closing.webp" width="1024" height="1536" loading="lazy"
+        alt="An invitation from our hearts. With love, the Bobade Family invites you to celebrate the wedding of Karan &amp; Pooja. Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special. 24 January 2027. Until we say our vows." />
+      <div class="closing-clock">
+        <div class="grid" role="timer" aria-live="off">
+          <div class="cell"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
+          <div class="cell"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
+          <div class="cell"><span class="num" id="m">--</span><span class="lbl">Minutes</span></div>
+          <div class="cell"><span class="num" id="s">--</span><span class="lbl">Seconds</span></div>
+        </div>
+        <p class="note" id="note">Varmala · <time datetime="2027-01-24T10:48:00+05:30">10:48 am IST</time></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A skipped opening goes straight to the finished page.
+    const hero = document.querySelector(".hero");
+    document.querySelector(".envelope")?.addEventListener("animationend", event => {
+      if (event.animationName === "lift") hero.classList.add("revealed");
+    });
+
+    /* ---------- reveals ---------- */
+    const els = document.querySelectorAll(".rv");
+    if ("IntersectionObserver" in window && !reduce) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.remove("pending"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px 40px 0px", threshold: 0 });
+      els.forEach(el => { el.classList.add("pending"); io.observe(el); });
+    }
+
+    /* ---------- countdown to the Varmala: 24 Jan 2027, 10:48 am IST ---------- */
+    const target = Date.parse(document.querySelector(".closing-clock time").dateTime);
+    const out = ["d", "h", "m", "s"].map(id => document.getElementById(id));
+    const pad = n => String(n).padStart(2, "0");
+    function tick() {
+      let t = Math.max(0, target - Date.now());
+      const d = Math.floor(t / 864e5); t -= d * 864e5;
+      const h = Math.floor(t / 36e5); t -= h * 36e5;
+      const m = Math.floor(t / 6e4); t -= m * 6e4;
+      const s = Math.floor(t / 1e3);
+      out[0].textContent = d; out[1].textContent = pad(h); out[2].textContent = pad(m); out[3].textContent = pad(s);
+      if (target <= Date.now()) document.getElementById("note").textContent = "Just married";
+    }
+    tick(); setInterval(tick, 1000);
+
+    /* ---------- rose petals falling from the top ---------- */
+    const cv = document.getElementById("petals"), ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, heroHeight = 0;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      heroHeight = hero.offsetHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size(); addEventListener("resize", size);
+
+    // a few petal sprites in different reds, drawn once
+    const tones = [["#d3263d", "#8e0b22"], ["#c0182f", "#740617"], ["#e0485a", "#9c1428"], ["#b01030", "#62041a"]];
+    const sprites = tones.map(([a, b]) => {
+      const S = 64, c = document.createElement("canvas"); c.width = c.height = S;
+      const x = c.getContext("2d");
+      x.translate(S / 2, S / 2);
+      const g = x.createRadialGradient(-6, -8, 2, 0, 0, 30);
+      g.addColorStop(0, a); g.addColorStop(1, b);
+      x.fillStyle = g;
+      x.beginPath(); // rounded rose petal with a soft notch at the top
+      x.moveTo(0, 26);
+      x.bezierCurveTo(-24, 14, -26, -14, -10, -24);
+      x.quadraticCurveTo(-3, -28, 0, -21);
+      x.quadraticCurveTo(3, -28, 10, -24);
+      x.bezierCurveTo(26, -14, 24, 14, 0, 26);
+      x.fill();
+      x.globalAlpha = 0.25; x.strokeStyle = "#ffd0d6"; x.lineWidth = 1.2; // a faint vein and sheen
+      x.beginPath(); x.moveTo(0, 22); x.quadraticCurveTo(-2, 0, 0, -18); x.stroke();
+      x.globalAlpha = 0.18; x.fillStyle = "#fff";
+      x.beginPath(); x.ellipse(-8, -8, 5, 9, -0.5, 0, Math.PI * 2); x.fill();
+      return c;
+    });
+
+    const count = reduce ? 0 : Math.round(Math.min(20, Math.max(9, innerWidth / 56)));
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    function petal(p, first) {
+      p.x = rnd(-20, W + 20);
+      p.y = first ? rnd(-H * 0.8, -10) : rnd(-80, -20); // the first shower starts above the screen
+      p.r = rnd(8, 14);
+      p.vy = rnd(42, 85);
+      p.sway = rnd(14, 38); p.swayF = rnd(0.4, 1.1); p.ph = rnd(0, 6.28);
+      p.rot = rnd(0, 6.28); p.vr = rnd(-1.4, 1.4);
+      p.flip = rnd(0, 6.28); p.vf = rnd(1, 2.6);
+      p.img = sprites[(Math.random() * sprites.length) | 0];
+      p.a = rnd(0.75, 1);
+      return p;
+    }
+    const petals = Array.from({ length: count }, () => petal({}, true));
+    let last = performance.now(), wind = 0;
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      wind = Math.sin(now / 4200) * 14;
+      const heroBottom = heroHeight - scrollY;
+      ctx.clearRect(0, 0, W, H);
+      for (const p of petals) {
+        p.y += p.vy * dt; p.ph += p.swayF * dt; p.rot += p.vr * dt; p.flip += p.vf * dt;
+        const x = p.x + Math.sin(p.ph) * p.sway + wind * (p.y / H);
+        if (p.y > H + 30) { petal(p, false); continue; }
+        ctx.save();
+        ctx.globalAlpha = p.a;
+        ctx.translate(x, p.y); ctx.rotate(p.rot); ctx.scale(Math.max(0.18, Math.abs(Math.cos(p.flip))), 1);
+        // Fine petals over the portrait, returning to full size at the venue.
+        const r = p.r * (1 - .55 * Math.max(0, Math.min(1, (heroBottom - p.y) / 50)));
+        ctx.drawImage(p.img, -r, -r, r * 2, r * 2);
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    let raf = 0;
+    if (count) {
+      raf = requestAnimationFrame(frame);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelAnimationFrame(raf);
+        else { last = performance.now(); raf = requestAnimationFrame(frame); }
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

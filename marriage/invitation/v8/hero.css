@@ -1,0 +1,118 @@
+.hero {
+  /* Scale the portrait with the shorter dimension of the invitation. */
+  --unit: clamp(.68cqw, .5625svh, 1.1cqw);
+  --type: clamp(.82cqw, .61svh, 1cqw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  min-height: 100svh;
+  gap: calc(3 * var(--unit));
+  padding: calc(2.5 * var(--unit)) 2cqw;
+  border: 1.9cqw solid transparent;
+  background:
+    url(img/paper.svg) padding-box,
+    radial-gradient(ellipse, #fff9ec, #fbefd9 80%, #f6e6ca) padding-box,
+    linear-gradient(155deg, #bd7933, #fae391 19%, #b6772a 37%, #ffe79e 56%, #9d621f 78%, #e8b763) border-box;
+  background-blend-mode: multiply, normal, normal;
+  color: #301e13;
+}
+.hero img { display: block; width: auto; margin-inline: auto; }
+/* Keep the falling petals behind the faces and lettering. */
+.hero > :not(.portrait), .portrait img { z-index: 11; }
+.blessing, .wedding-place {
+  font: 600 max(11px, 3.25 * var(--type))/1.3 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.blessing img {
+  height: calc(16 * var(--unit));
+  margin-bottom: calc(3.5 * var(--unit));
+}
+.portrait {
+  position: relative;
+  width: calc(81 * var(--unit));
+  height: calc(81 * var(--unit));
+  background: radial-gradient(ellipse 35% 4% at 49% 96%, #59361969, transparent);
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: url(img/paper.svg), radial-gradient(ellipse at 32% 24%, #bd3425, #99191e 60%, #851020);
+  background-blend-mode: overlay;
+}
+.portrait img {
+  position: relative;
+  height: 96%;
+  filter: drop-shadow(0 1cqw .6cqw #42210c29);
+}
+.announcement p {
+  font-size: max(13px, 3.8 * var(--type));
+  line-height: 1.5;
+}
+.announcement h1 {
+  font: 600 calc(8.5 * var(--type))/1.14 var(--display);
+  letter-spacing: .105em;
+  text-indent: .105em;
+  text-transform: uppercase;
+}
+.wedding-place time {
+  display: block;
+  color: var(--wine);
+  font-size: 1.18em;
+  letter-spacing: .14em;
+  font-variant-numeric: lining-nums;
+}
+.wedding-place span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8em;
+  margin-block: .32em;
+  font: italic 600 1.15em/1 var(--display);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.wedding-place span::before, .wedding-place span::after {
+  content: "";
+  width: 9cqw;
+  height: 1px;
+  background: var(--gold);
+}
+.blossom { height: calc(10.5 * var(--unit)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover[open] ~ main .hero:not(.revealed) {
+    --visibility: 0;
+    --soften: blur(1.2cqw);
+    --radius: 0%;
+    --wipe: 100%;
+  }
+  .blessing, .portrait, .announcement p, .announcement h1, .wedding-place, .blossom {
+    opacity: var(--visibility, 1);
+  }
+  .hero.revealed :is(.blessing, .portrait, .portrait img, .announcement p, h1, .wedding-place, .blossom),
+  .hero.revealed .portrait::before {
+    transition-property: opacity, filter, clip-path, mask-position;
+    transition-duration: 1s;
+    transition-timing-function: ease-out;
+    transition-delay: var(--delay, 0s);
+  }
+  .blessing, .announcement h1, .wedding-place, .blossom { filter: var(--soften, none); }
+  .portrait::before {
+    clip-path: circle(var(--radius, 90%) at 75% 33%);
+  }
+  .portrait img {
+    --delay: .08s;
+    mask: linear-gradient(black 40%, transparent 60%) 0 var(--wipe, 0%) / 100% 250%;
+  }
+  .announcement p {
+    --delay: .3s;
+    clip-path: inset(0 var(--wipe, 0%) 0 0);
+  }
+  .announcement h1 { --delay: .55s; }
+  .wedding-place { --delay: .85s; }
+  .blossom { --delay: 1s; }
+}
