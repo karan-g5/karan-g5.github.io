@@ -20,41 +20,48 @@
   <link rel="preload" as="image" href="img/couple.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../v6/style.css" />
   <link rel="preload" href="img/cover.webp" as="image" />
   <link rel="stylesheet" href="../v6/opening.css" />
-  <link rel="stylesheet" href="envelope.css" />
+  <link rel="stylesheet" href="envelope.css?v=silk" />
   <link rel="stylesheet" href="hero.css" />
-  <style>
-    .closing { position: relative; color: #ffedce; }
-    /* Cover the printed countdown between the heading and gold flourish.
-       Feather the edges into the original 1024 × 1536 artwork. */
-    .closing-clock {
-      position: absolute;
-      inset: 78.6% 0 auto;
-      height: 15.2%;
-      padding-top: 2cqw;
-      background: linear-gradient(#500112, #490111);
-      mask-image: linear-gradient(transparent, black 9% 94%, transparent),
-                  linear-gradient(90deg, transparent, black 14% 86%, transparent);
-      mask-composite: intersect;
-    }
-    .closing-clock .grid { margin: 0 10%; }
-    .closing-clock .num { font-size: 8.5cqw; }
-    .closing-clock .lbl { margin-top: .35em; letter-spacing: .06em; }
-    .closing-clock .note { margin-top: 2.7cqw; font-size: 3.9cqw; }
-  </style>
+  <link rel="stylesheet" href="invitation.css" />
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
-    <button type="button">
+    <button type="button" aria-label="Tap the seal to open the wedding invitation">
       <span class="fold west"></span>
       <span class="fold east"></span>
       <span class="fold base"></span>
-      <span class="lid"><span class="seal" aria-hidden="true"></span></span>
-      <span class="flare"></span>
-      <span class="hint">Tap to open</span>
+      <span class="lid"></span>
+      <svg class="seams" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="foil" x2="100%" y2="60%">
+            <stop stop-color="#a56123"/><stop offset=".27" stop-color="#ffe198"/>
+            <stop offset=".49" stop-color="#c99143"/><stop offset=".72" stop-color="#fff0b3"/>
+            <stop offset="1" stop-color="#bb772c"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 0L180 320L360 0M0 640L180 320L360 640" fill="none" stroke="url(#foil)" stroke-width="1.6"/>
+      </svg>
+      <span class="inscription">
+        <svg viewBox="0 0 104 54" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.75" fill="none">
+            <path d="M52 44Q30 27 52 3Q74 27 52 44ZM52 44Q29 48 21 14Q50 19 52 44ZM52 44Q75 48 83 14Q54 19 52 44Z"/>
+            <path d="M51 45C36 40 26 21 3 28Q18 48 51 45ZM53 45C68 40 78 21 101 28Q86 48 53 45Z"/>
+            <path d="M18 49Q35 49 52 45Q69 49 86 49"/>
+          </g>
+          <path fill="currentColor" d="M52 37Q43 24 52 15Q61 24 52 37M52 47L56 50L52 54L48 50Z"/>
+        </svg>
+        Wedding <span class="script">Invitation</span>
+      </span>
+      <span class="seal" aria-hidden="true"><span>K <em>&amp;</em> P</span></span>
+      <span class="seal-prompt">
+        <time datetime="2027-01-24">24 January 2027</time>
+        <span class="divider" aria-hidden="true"></span>
+        Tap the seal
+      </span>
     </button>
   </dialog>
   <script src="../v6/opening.js"></script>
@@ -100,22 +107,39 @@
         alt="Wedding schedule: Varaat at 9 am, Varmala at 10:48 am, Saptapadi at 3 pm and Pathavani at 5 pm." />
     </section>
 
-    <section class="celebrations">
-      <img class="pic" src="img/celebrations.webp" width="1024" height="1333" loading="lazy"
-        alt="Wedding celebrations: Haldi on 22 January 2027 at home, Girad; Reception on 25 January 2027 at Pandhare Lawn, Girad" />
+    <section class="celebrations" aria-labelledby="events-title">
+      <img class="pic" src="img/celebrations.webp?v=marigolds" width="941" height="1672" loading="lazy" alt="" />
+      <div class="event-list">
+        <h2 id="events-title">Wedding <span class="script">Celebrations</span></h2>
+        <h3>Haldi</h3>
+        <time datetime="2027-01-22">22 January 2027</time>
+        <p>At Home, Girad</p>
+        <span class="divider" aria-hidden="true"></span>
+        <h3>Reception</h3>
+        <time datetime="2027-01-25">25 January 2027</time>
+        <p>Pandhare Lawn, Girad</p>
+      </div>
     </section>
 
-    <section class="closing rv">
-      <img class="pic" src="img/closing.webp" width="1024" height="1536" loading="lazy"
-        alt="An invitation from our hearts. With love, the Bobade Family invites you to celebrate the wedding of Karan &amp; Pooja. Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special. 24 January 2027. Until we say our vows." />
+    <section class="closing rv" aria-labelledby="letter-title">
+      <img class="pic" src="img/closing.webp?v=mandap" width="941" height="1672" loading="lazy" alt="" />
+      <div class="letter">
+        <h2 id="letter-title">An invitation from our hearts</h2>
+        <p class="script">Karan &amp; Pooja</p>
+        <span class="divider" aria-hidden="true"></span>
+        <p>Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special.</p>
+        <p class="signoff">With love, <strong>The Bobade Family</strong></p>
+      </div>
       <div class="closing-clock">
+        <time datetime="2027-01-24T10:48:00+05:30">24 January 2027</time>
+        <h3 id="vows">Until we say our vows</h3>
         <div class="grid" role="timer" aria-live="off">
           <div class="cell"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
           <div class="cell"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
           <div class="cell"><span class="num" id="m">--</span><span class="lbl">Minutes</span></div>
           <div class="cell"><span class="num" id="s">--</span><span class="lbl">Seconds</span></div>
         </div>
-        <p class="note" id="note">Varmala · <time datetime="2027-01-24T10:48:00+05:30">10:48 am IST</time></p>
+        <p class="note">Varmala · 10:48 am IST</p>
       </div>
     </section>
   </main>
@@ -126,8 +150,8 @@
 
     // A skipped opening goes straight to the finished page.
     const hero = document.querySelector(".hero");
-    document.querySelector(".envelope")?.addEventListener("animationend", event => {
-      if (event.animationName === "lift") hero.classList.add("revealed");
+    document.querySelector(".envelope")?.addEventListener("animationstart", event => {
+      if (event.animationName === "unfold") hero.classList.add("revealed");
     });
 
     /* ---------- reveals ---------- */
@@ -150,7 +174,7 @@
       const m = Math.floor(t / 6e4); t -= m * 6e4;
       const s = Math.floor(t / 1e3);
       out[0].textContent = d; out[1].textContent = pad(h); out[2].textContent = pad(m); out[3].textContent = pad(s);
-      if (target <= Date.now()) document.getElementById("note").textContent = "Just married";
+      if (target <= Date.now()) document.getElementById("vows").textContent = "Just married";
     }
     tick(); setInterval(tick, 1000);
 

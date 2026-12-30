@@ -1,0 +1,92 @@
+/* Details shared by the envelope, the celebrations and the family letter. */
+.envelope, .celebrations, .closing {
+  --display: "Cormorant Garamond", "Times New Roman", serif;
+}
+.script {
+  display: block;
+  font: 400 13.4cqw/1.1 "Great Vibes", "Snell Roundhand", "Brush Script MT", cursive;
+  color: #720e20;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.divider {
+  display: block;
+  position: relative;
+  margin: 2.8cqw auto;
+  width: 42cqw;
+  height: 1px;
+  color: #975c22;
+  background: linear-gradient(90deg, transparent, currentColor 41%, transparent 42% 58%, currentColor 59%, transparent);
+}
+.divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-sizing: content-box;
+  width: 4.5%;
+  aspect-ratio: 1;
+  border: 1px solid;
+}
+
+/* Each illustration sets the panel's aspect ratio, with the text in the same grid cell. */
+.celebrations, .closing {
+  display: grid;
+  color: #492218;
+}
+.celebrations > *, .closing > * { grid-area: 1 / 1; }
+.event-list, .letter, .closing-clock {
+  z-index: 11;
+  font-variant-numeric: lining-nums;
+}
+.event-list { padding-top: 10.65cqw; }
+.event-list h2, .letter h2, .closing-clock time {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font: 600 4cqw/1.38 var(--display);
+}
+.event-list .script { margin: 1.1cqw auto 5.2cqw; }
+.event-list h3 {
+  color: #720e20;
+  font: italic 700 9.4cqw/1.1 var(--display);
+}
+.event-list time {
+  display: block;
+  font: 700 5.2cqw/1.45 var(--display);
+  letter-spacing: .045em;
+}
+.event-list p { font-size: 4.25cqw; line-height: 1.4; }
+.event-list .divider { width: 36cqw; margin-bottom: 3.3cqw; }
+
+.letter {
+  align-self: start;
+  padding: 21.3cqw 5.5cqw 0;
+  font-size: 4.4cqw;
+  font-weight: 400;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+.letter h2 { font-size: 3.65cqw; letter-spacing: .12em; }
+.letter .script { font-size: 14.2cqw; margin-top: 4cqw; }
+.letter .divider { margin-bottom: 3.5cqw; }
+.signoff { margin-top: 3.7cqw; font: italic 600 5.9cqw/1.08 var(--display); }
+.signoff strong { display: block; color: #720e20; font: 600 7.1cqw/1.2 var(--display); }
+
+.closing::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: linear-gradient(transparent 54%, #33060b2b 64%, #350510f7 83%);
+}
+.closing-clock {
+  align-self: end;
+  padding: 0 8% 5.8cqw;
+  color: #fff3d3;
+  font-family: var(--display);
+}
+.closing-clock time { display: block; color: #ffe29d; font-size: 4.55cqw; font-weight: 700; }
+.closing-clock h3 { font: italic 600 6cqw/1.25 var(--display); margin: .3cqw 0 1.9cqw; }
+.closing-clock .grid { margin: 0; color: #ffe29d; }
+.closing-clock .num { font-size: 9.4cqw; line-height: 1.05; }
+.closing-clock .lbl { margin: 0; font-size: 3.25cqw; line-height: 1.5; letter-spacing: .05em; color: inherit; }
+.closing-clock .note { margin-top: 2cqw; font: italic 600 4.8cqw/1.2 var(--display); }
