@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../v6/opening.css" />
   <link rel="stylesheet" href="../v8/envelope.css?v=silk" />
   <link rel="stylesheet" href="../v8/invitation.css" />
-  <link rel="stylesheet" href="invitation.css?v=lake-fade" />
+  <link rel="stylesheet" href="invitation.css?v=sparkle" />
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
@@ -181,7 +181,8 @@
       const sky = document.createElement("div");
       sky.className = "lanterns";
       sky.setAttribute("aria-hidden", "true");
-      section.prepend(sky);
+      // Let the lowest lights float over the lake, behind the couple.
+      section.insertBefore(sky, section.querySelector(".couple") || section.firstChild);
       for (let i = 0; i < count; i++) {
         const lamp = document.createElement("span");
         const x = (i + 0.25 + Math.random() * 0.5) / count;
@@ -197,8 +198,9 @@
         sky.appendChild(lamp);
       }
     }
-    lanterns(document.querySelector(".hero"), 22, 0.72);
-    document.querySelectorAll(".panel:not(.hero)").forEach(section => lanterns(section, 12, 0.44));
+    lanterns(document.querySelector(".hero"), 24, 0.72);
+    document.querySelectorAll("section.panel").forEach(section => lanterns(section, 14, 0.44));
+    lanterns(document.querySelector(".farewell"), 15, 0.44);
 
     // Reveal sections as they scroll into view
     if ("IntersectionObserver" in window) {

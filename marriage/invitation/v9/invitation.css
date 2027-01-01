@@ -28,9 +28,12 @@ body:not(:has(.cover[open])) { background: radial-gradient(ellipse at top, var(-
 .lanterns {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none;
   container-type: size;
-  opacity: .16;
+  z-index: -1;
+  opacity: .24;
+  mask-image: linear-gradient(#000a 45%, #000 80%);
 }
 .hero .lanterns {
+  z-index: auto;
   opacity: 1;
   mask-image: radial-gradient(ellipse 52% 23% at 50% 24%, #0001 53%, #000 100%);
 }
@@ -69,7 +72,6 @@ main {
   overflow: hidden;
   background: var(--stars), linear-gradient(#091834, #233b70 68%, #795581 88%, #ffb588);
 }
-.lanterns { z-index: -1; }
 .eyeline {
   display: block;
   font: 600 clamp(11px, 3.32cqw, 17px)/1.5 "DM Sans", sans-serif;
@@ -146,10 +148,10 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 /* Start when the shared envelope closes. The first frames also work when the opening is skipped. */
 .hero h1 i { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .greeting { animation: write 1.2s ease-in-out both; }
-  .announcement { animation: appear .75s .65s both; }
-  .hero h1 span { animation: write 1.8s 1.5s ease-in-out both, gleam 2s 1.55s ease-out both; }
-  .hero time { animation: appear .8s 3s both; }
+  .greeting { animation: write 1s ease-in-out both; }
+  .announcement { animation: appear .6s .45s both; }
+  .hero h1 span { animation: appear .65s 1s ease-out both, gleam 1.2s 1s ease-in-out both; }
+  .hero time { animation: appear .65s 1.55s both; }
   .hero h1 i {
     display: block;
     position: absolute;
@@ -158,7 +160,7 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     width: min(5.4cqw, 3cqh);
     aspect-ratio: 1;
     filter: drop-shadow(0 0 .6rem #ffcc65);
-    animation: sparkle 1s 1.88s ease-in-out both;
+    animation: sparkle .95s 1.05s ease-in-out both;
   }
   .hero h1 i::before {
     content: "";
@@ -167,9 +169,9 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     background: #fff7cd;
     clip-path: polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
   }
-  .hero h1 i:nth-of-type(2) { left: 35%; top: 62%; animation-delay: 2.24s; }
-  .hero h1 i:nth-of-type(3) { left: 60%; top: 8%; animation-delay: 2.58s; }
-  .hero h1 i:nth-of-type(4) { left: 83%; top: 48%; animation-delay: 2.88s; }
+  .hero h1 i:nth-of-type(2) { left: 35%; top: 62%; animation-delay: 1.26s; }
+  .hero h1 i:nth-of-type(3) { left: 60%; top: 8%; animation-delay: 1.26s; }
+  .hero h1 i:nth-of-type(4) { left: 83%; top: 48%; }
   .cover[open] ~ main .hero-copy * { animation-play-state: paused; }
   .animate .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
   .animate .reveal.in { opacity: 1; transform: none; }
