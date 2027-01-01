@@ -110,17 +110,6 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 }
 .hero h1 span { display: block; }
 .hero time { font: 500 min(4.5cqw, 2.6cqh)/1.5 Cinzel, Georgia, serif; letter-spacing: .1em; }
-.moon {
-  position: absolute;
-  height: 39%;
-  aspect-ratio: 1;
-  left: 50%;
-  translate: -50%;
-  top: 43%;
-  border-radius: 50%;
-  background: linear-gradient(#ffebba, #ffb67c 75%, #ffaa71);
-  box-shadow: 0 0 16cqw #ffd59b80;
-}
 .lake, .skyline {
   display: block;
   position: absolute;
@@ -133,13 +122,16 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .couple {
   position: absolute;
   left: 50%;
-  translate: -50%;
-  bottom: 7.2%;
-  width: 95%;
-  height: 46%;
-  object-fit: contain;
+  top: 62%;
+  translate: -50% -50%;
+  width: min(88cqw, 46cqh);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   object-position: center bottom;
-  filter: drop-shadow(0 1.2cqw 1.5cqw #0b153650);
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 12cqw #ffd59b66, 0 1.2cqw 3cqw #0b153650;
 }
 .hero-link {
   position: absolute;
