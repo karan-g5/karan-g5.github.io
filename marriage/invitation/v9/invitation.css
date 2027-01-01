@@ -134,12 +134,13 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   border: 2px solid var(--gold);
   box-shadow: 0 0 12cqw #ffd59b66, 0 1.2cqw 3cqw #0b153650;
 }
-.hero-link {
+.hero::after {
+  content: "";
   position: absolute;
   inset: auto 0 0;
+  height: 12%;
   background: linear-gradient(transparent, #091834 78%);
-  padding: 6cqh 0 3cqh;
-  font-size: clamp(10px, 3.2cqw, 16px);
+  pointer-events: none;
 }
 
 /* Start when the shared envelope closes. The first frames also work when the opening is skipped. */
