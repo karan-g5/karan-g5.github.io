@@ -19,12 +19,12 @@
   <meta name="theme-color" content="#470312" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
   <link rel="preload" href="../v8/img/cover.webp" as="image" />
   <link rel="stylesheet" href="../v6/opening.css" />
   <link rel="stylesheet" href="../v8/envelope.css?v=silk" />
   <link rel="stylesheet" href="../v8/invitation.css" />
-  <link rel="stylesheet" href="invitation.css?v=lanterns" />
+  <link rel="stylesheet" href="invitation.css?v=lake" />
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
@@ -64,137 +64,108 @@
   </dialog>
   <script src="../v6/opening.js"></script>
   <main>
-  <!-- ===== Hero ===== -->
-  <header class="hero">
-
-    <div class="hero-text">
-      <p class="together"><span>Pack your bags,</span> we’re getting married!</p>
-      <h1>
-        <span class="big-name">Karan</span>
-        <span class="join">&amp;</span>
-        <span class="big-name">Pooja</span>
-      </h1>
-      <p class="hero-date">24 · 01 · 2027</p>
-      <a class="scroll-cue" href="#invite">SCROLL ↓</a>
-    </div>
-
-    <!-- Palace silhouette (original artwork) -->
-    <svg id="skyline" class="palace" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg class="artwork" width="0" height="0" aria-hidden="true">
       <defs>
-        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f7d49a" />
-          <stop offset="0.55" stop-color="#e9a868" />
-          <stop offset="1" stop-color="#c97a43" />
-        </linearGradient>
-        <linearGradient id="stone-dark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#b8653a" />
-          <stop offset="1" stop-color="#8e4625" />
-        </linearGradient>
-        <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#ffe7a8" stop-opacity="0.95" />
-          <stop offset="1" stop-color="#ffb04a" stop-opacity="0" />
-        </radialGradient>
+        <g id="dome">
+          <path d="M0 0V-30H-2V-34H0Q0-45 12-52T26-66Q28-59 40-52T52-34H54V-30H52V0Z"/>
+          <path d="M26-65V-74" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M6 0V-17Q6-22 10-24Q14-22 14-17V0M20 0V-19Q20-25 26-27Q32-25 32-19V0M38 0V-17Q38-22 42-24Q46-22 46-17V0" fill="#ffc78a"/>
+        </g>
+        <g id="palace" fill="currentColor">
+          <path d="M-18 0V-14H18V-28H53V-14H72V-36H112V-29H150V-12H174V-28H205V-14H235V-26H269V-10H315V-5H380V16H-18Z"/>
+          <use href="#dome" transform="translate(5 -15) scale(.62)"/>
+          <use href="#dome" transform="translate(42 -8) scale(.44)"/>
+          <use href="#dome" transform="translate(76 -31) scale(.62)"/>
+          <use href="#dome" transform="translate(145 -9) scale(.5)"/>
+          <use href="#dome" transform="translate(183 -18) scale(.91)"/>
+          <use href="#dome" transform="translate(237 -23) scale(.5)"/>
+          <use href="#dome" transform="translate(282 -5) scale(.45)"/>
+          <use href="#dome" transform="translate(319 -8) scale(.9)"/>
+        </g>
+        <g id="water">
+          <path fill="#18294f" d="M0 114H360V235H0Z"/>
+          <path d="M20 125H100M310 130H334M4 151H81M16 155H51M281 160H313M43 170H74M258 186H335M290 190H355M11 196H55M256 136H301" fill="none" stroke="#e3bba5" opacity=".65"/>
+        </g>
       </defs>
-      <!-- side chhatris -->
-      <g fill="url(#stone)">
-        <path d="M150 250 C150 214 176 200 190 180 C198 168 200 160 200 150 C200 160 202 168 210 180 C224 200 250 214 250 250 Z" />
-        <rect x="146" y="250" width="108" height="10" />
-        <rect x="156" y="260" width="12" height="60" /><rect x="232" y="260" width="12" height="60" />
-        <path d="M950 250 C950 214 976 200 990 180 C998 168 1000 160 1000 150 C1000 160 1002 168 1010 180 C1024 200 1050 214 1050 250 Z" />
-        <rect x="946" y="250" width="108" height="10" />
-        <rect x="956" y="260" width="12" height="60" /><rect x="1032" y="260" width="12" height="60" />
-      </g>
-      <rect x="198" y="132" width="4" height="20" fill="#b8653a" /><rect x="998" y="132" width="4" height="20" fill="#b8653a" />
-      <!-- central dome -->
-      <path fill="url(#stone)" d="M455 230 C455 160 520 140 550 100 C572 70 590 56 600 20 C610 56 628 70 650 100 C680 140 745 160 745 230 Z" />
-      <rect x="597" y="0" width="6" height="24" fill="#b8653a" />
-      <circle cx="600" cy="2" r="5" fill="#b8653a" />
-      <rect x="440" y="230" width="320" height="14" fill="url(#stone-dark)" />
-      <rect x="455" y="244" width="290" height="80" fill="url(#stone)" />
-      <!-- glowing central window -->
-      <ellipse cx="600" cy="292" rx="70" ry="44" fill="url(#glow)" />
-      <path fill="#5b2c14" d="M570 324 L570 290 C570 270 585 258 600 252 C615 258 630 270 630 290 L630 324 Z" opacity="0.85" />
-      <!-- long wall -->
-      <rect x="0" y="320" width="1200" height="100" fill="url(#stone)" />
-      <rect x="0" y="312" width="1200" height="10" fill="url(#stone-dark)" />
-      <g fill="#7a3b1d" opacity="0.75">
-        <path d="M60 420 L60 372 C60 356 72 346 84 342 C96 346 108 356 108 372 L108 420 Z" />
-        <path d="M170 420 L170 372 C170 356 182 346 194 342 C206 346 218 356 218 372 L218 420 Z" />
-        <path d="M280 420 L280 372 C280 356 292 346 304 342 C316 346 328 356 328 372 L328 420 Z" />
-        <path d="M390 420 L390 372 C390 356 402 346 414 342 C426 346 438 356 438 372 L438 420 Z" />
-        <path d="M762 420 L762 372 C762 356 774 346 786 342 C798 346 810 356 810 372 L810 420 Z" />
-        <path d="M872 420 L872 372 C872 356 884 346 896 342 C908 346 920 356 920 372 L920 420 Z" />
-        <path d="M982 420 L982 372 C982 356 994 346 1006 342 C1018 346 1030 356 1030 372 L1030 420 Z" />
-        <path d="M1092 420 L1092 372 C1092 356 1104 346 1116 342 C1128 346 1140 356 1140 372 L1140 420 Z" />
-      </g>
-      <path fill="#7a3b1d" d="M540 420 L540 360 C540 334 566 318 600 310 C634 318 660 334 660 360 L660 420 Z" />
-      <ellipse cx="600" cy="392" rx="44" ry="28" fill="url(#glow)" opacity="0.8" />
     </svg>
 
-  </header>
+    <header class="hero panel">
+      <div class="hero-copy">
+        <p class="greeting">Pack your bags,</p>
+        <p class="eyeline announcement">We’re getting married!</p>
+        <h1><span>Karan &amp; Pooja</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></h1>
+        <time datetime="2027-01-24">24 January 2027</time>
+      </div>
+      <div class="moon" aria-hidden="true"></div>
+      <svg class="lake" viewBox="0 0 360 235" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#805474" d="M0 24L70 80 145 31 228 98 360 5V129H0"/>
+        <use href="#palace" y="111" color="#372e55"/>
+        <use href="#water"/>
+      </svg>
+      <img class="couple" src="proposal.webp" width="1404" height="1494" alt="Karan on one knee proposing to Pooja" fetchpriority="high">
+      <a class="hero-link eyeline" href="#venue">Kamal Celebrations · Nagpur</a>
+    </header>
 
-  <!-- ===== Invitation ===== -->
-  <section class="invite" id="invite">
-    <p class="eyebrow reveal">INVITE</p>
-    <p class="lede reveal">With the blessings of our families, we joyfully invite you to the wedding celebrations of</p>
-
-    <h2 class="couple-name reveal">Karan</h2>
-
-    <h2 class="couple-name reveal"><span class="amp">&amp;</span>Pooja</h2>
-
-    <svg class="flourish reveal" viewBox="0 0 160 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h52M104 12h52"/><path d="M80 3c8 6 8 12 0 18-8-6-8-12 0-18z"/><circle cx="64" cy="12" r="2.5"/><circle cx="96" cy="12" r="2.5"/></g></svg>
-    <p class="following reveal">on the following occasions</p>
-    <div class="events">
-      <article class="event reveal">
-        <div class="arch haldi" aria-hidden="true"></div>
-        <h3>Haldi</h3>
-        <p class="when"><time datetime="2027-01-22T19:00+05:30">Friday, 22 January 2027 · 7 pm</time></p>
-        <p>At Home, Girad</p>
-      </article>
-      <article class="event reveal">
-        <div class="arch wedding" aria-hidden="true"></div>
-        <h3>Wedding</h3>
-        <p class="when"><time datetime="2027-01-24">Sunday, 24 January 2027</time></p>
-        <div class="venue">
-          <h4>Kamal Celebrations</h4>
-          <p>Nagpur, Maharashtra</p>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Kamal+Celebrations+Nagpur" target="_blank" rel="noopener">View Location ↗</a>
-        </div>
-        <dl aria-label="Wedding schedule">
+    <section class="venue panel" id="venue" aria-labelledby="venue-title">
+      <div class="content reveal">
+        <p class="eyeline gold">Sunday · 24 January 2027</p>
+        <h2 id="venue-title">Wedding venue</h2>
+        <h3>Kamal Celebrations</h3>
+        <p>Nagpur, Maharashtra</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Kamal+Celebrations+Nagpur" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.4 7-11.6a7 7 0 0 0-14 0c0 5.2 7 11.6 7 11.6Z"/><circle cx="12" cy="9.9" r="2.6"/></svg>
+          View location ↗
+        </a>
+        <h3 class="eyeline gold schedule">Wedding schedule</h3>
+        <dl class="timeline">
           <dt>Varaat</dt><dd>9 am</dd>
           <dt>Varmala</dt><dd>10:48 am</dd>
           <dt>Saptapadi</dt><dd>3 pm</dd>
           <dt>Pathavani</dt><dd>5 pm</dd>
         </dl>
-      </article>
-      <article class="event reveal">
-        <div class="arch reception" aria-hidden="true"></div>
-        <h3>Reception</h3>
-        <p class="when"><time datetime="2027-01-25T19:00+05:30">Monday, 25 January 2027 · 7 pm</time></p>
-        <p>Pandhare Lawn, Girad</p>
-      </article>
-    </div>
-  </section>
-
-  <footer class="farewell">
-    <div class="reveal">
-      <h2 class="count-label" id="vows">Until we say our vows</h2>
-      <div class="clock" role="timer">
-        <div><span id="d">–</span>Days</div>
-        <div><span id="h">–</span>Hours</div>
-        <div><span id="m">–</span>Minutes</div>
-        <div><span id="s">–</span>Seconds</div>
       </div>
-      <p>Varmala · 24 January 2027 · 10:48 am IST</p>
-      <a class="btn" href="wedding.ics" download>Add to calendar</a>
-    </div>
-    <p class="lede reveal">Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special.</p>
-    <p class="sign reveal">With love,<strong>The Bobade Family</strong></p>
-    <svg class="palace" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <use href="#skyline" width="1200" height="420"/>
-    </svg>
-  </footer>
+      <svg class="skyline" viewBox="0 0 360 104" aria-hidden="true"><use href="#palace" y="97"/></svg>
+    </section>
+
+    <section class="festivities panel" aria-labelledby="festivities-title">
+      <div class="content reveal">
+        <p class="eyeline gold">22 – 25 January 2027</p>
+        <h2 id="festivities-title">Wedding festivities</h2>
+        <div class="timeline">
+          <article>
+            <time class="eyeline gold" datetime="2027-01-22T19:00+05:30">Friday · 22 January · 7 pm</time>
+            <h3>Haldi</h3>
+            <p>At Home, Girad</p>
+          </article>
+          <article>
+            <time class="eyeline gold" datetime="2027-01-25T19:00+05:30">Monday · 25 January · 7 pm</time>
+            <h3>Reception</h3>
+            <p>Pandhare Lawn, Girad</p>
+          </article>
+        </div>
+      </div>
+      <svg class="skyline" viewBox="0 0 360 104" aria-hidden="true"><use href="#palace" y="97"/></svg>
+    </section>
+
+    <footer class="farewell panel" aria-labelledby="vows">
+      <div class="content reveal">
+        <time class="eyeline gold" datetime="2027-01-24T10:48:00+05:30">24 January 2027</time>
+        <h2 id="vows">Until we say our vows</h2>
+        <div class="clock" role="timer" aria-live="off">
+          <div><span>–</span>Days</div>
+          <div><span>–</span>Hours</div>
+          <div><span>–</span>Minutes</div>
+          <div><span>–</span>Seconds</div>
+        </div>
+        <p>Varmala · 10:48 am IST</p>
+        <a class="calendar" href="wedding.ics" download>Add to calendar</a>
+        <p class="message">Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special.</p>
+        <p class="signature">With love,<strong>The Bobade Family</strong></p>
+      </div>
+      <svg class="skyline" viewBox="0 0 360 104" aria-hidden="true"><use href="#palace" y="97"/></svg>
+    </footer>
   </main>
+
   <script>
     const target = Date.parse("2027-01-24T10:48:00+05:30");
     const numbers = document.querySelectorAll(".clock span");
@@ -206,34 +177,6 @@
       else document.getElementById("vows").textContent = "Just married";
     }
     tick();
-
-    function svg(inner) { return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`; }
-    function marigold(petal, core) {
-      let p = "";
-      for (const [cx, cy, r] of [[150, 220, 70], [70, 330, 40], [235, 335, 46], [80, 150, 28], [230, 130, 32]]) {
-        for (let a = 0; a < 360; a += 24) p += `<ellipse cx="${cx}" cy="${cy - r * 0.55}" rx="${r * 0.22}" ry="${r * 0.5}" fill="${petal}" opacity="0.75" transform="rotate(${a} ${cx} ${cy})"/>`;
-        p += `<circle cx="${cx}" cy="${cy}" r="${r * 0.28}" fill="${core}"/>`;
-      }
-      return svg(p);
-    }
-    function notes(c) {
-      const n = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" opacity="0.8"><ellipse cx="0" cy="40" rx="14" ry="10" transform="rotate(-20 0 40)"/><rect x="11" y="-30" width="4" height="70"/><path d="M15 -30 C35 -20 40 -5 30 10 C34 -4 28 -14 15 -16Z"/></g>`;
-      return svg(n(110, 150, 1.6) + n(200, 230, 1.2) + n(80, 300, 1) + n(220, 90, 0.8) +
-        `<circle cx="150" cy="350" r="60" fill="none" stroke="${c}" stroke-width="3" opacity="0.5"/><circle cx="150" cy="350" r="40" fill="none" stroke="${c}" stroke-width="2" opacity="0.4"/>`);
-    }
-    function mandap(c) {
-      return svg(`<g fill="none" stroke="${c}" stroke-width="3" opacity="0.85">
-        <path d="M60 380 V200 M240 380 V200"/><path d="M40 200 H260"/>
-        <path d="M50 200 C50 140 110 120 150 70 C190 120 250 140 250 200"/>
-        <path d="M150 70 V40"/><circle cx="150" cy="34" r="6"/>
-        <path d="M90 200 C90 240 120 250 150 250 C180 250 210 240 210 200" opacity="0.7"/>
-        <path d="M120 380 C120 340 135 320 150 300 C165 320 180 340 180 380"/></g>
-        <circle cx="150" cy="300" r="10" fill="${c}" opacity="0.9"/>`);
-    }
-
-    document.querySelector(".haldi").innerHTML = marigold("#fff3c4", "#e4761a");
-    document.querySelector(".wedding").innerHTML = mandap("#fff0d6");
-    document.querySelector(".reception").innerHTML = notes("#ffe9ef");
 
     // Stagger the lamps across the full sky, with smaller lights behind the event details.
     function lanterns(section, count, scale) {
@@ -256,9 +199,8 @@
         sky.appendChild(lamp);
       }
     }
-    lanterns(document.querySelector(".hero"), 24, 1);
-    lanterns(document.querySelector(".invite"), 26, 0.48);
-    lanterns(document.querySelector(".farewell"), 10, 0.48);
+    lanterns(document.querySelector(".hero"), 22, 0.72);
+    document.querySelectorAll(".panel:not(.hero)").forEach(section => lanterns(section, 12, 0.44));
 
     // Reveal sections as they scroll into view
     if ("IntersectionObserver" in window) {
