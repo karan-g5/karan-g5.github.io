@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../v6/opening.css" />
   <link rel="stylesheet" href="../v8/envelope.css?v=silk" />
   <link rel="stylesheet" href="../v8/invitation.css" />
-  <link rel="stylesheet" href="invitation.css" />
+  <link rel="stylesheet" href="invitation.css?v=dusk" />
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
@@ -80,7 +80,7 @@
     </div>
 
     <!-- Palace silhouette (original artwork) -->
-    <svg class="palace" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg id="skyline" class="palace" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#f7d49a" />
@@ -135,7 +135,7 @@
   </header>
 
   <!-- ===== Invitation ===== -->
-  <section class="jade invite" id="invite">
+  <section class="invite" id="invite">
     <p class="eyebrow reveal">INVITE</p>
     <p class="lede reveal">With the blessings of our families, we joyfully invite you to the wedding celebrations of</p>
 
@@ -191,6 +191,9 @@
     </div>
     <p class="lede reveal">Join us in the joy of traditions, togetherness and new beginnings. Your presence and blessings will make our celebrations truly special.</p>
     <p class="sign reveal">With love,<strong>The Bobade Family</strong></p>
+    <svg class="palace" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <use href="#skyline" width="1200" height="420"/>
+    </svg>
   </footer>
   </main>
   <script>

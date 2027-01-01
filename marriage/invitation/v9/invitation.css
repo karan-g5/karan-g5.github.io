@@ -4,8 +4,15 @@
   --cream: #fdf4dc;
   --gold: #e8c07a;
   --gold-deep: #c99645;
-  --jade: #23796f;
-  --jade-deep: #1f6f66;
+  --stars:
+    radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 28% 8%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 47% 22%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 66% 12%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 83% 26%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 91% 6%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 6% 36%, #fff 60%, transparent);
+  --sunset: linear-gradient(180deg, #0e1a3a 0%, var(--night) 22%, var(--dusk) 48%, #8a6f9e 68%, #e59b74 86%, #f7c88c 100%);
   --ink: #2c2a26;
   --flame: #ffb04a;
 }
@@ -17,6 +24,8 @@ body {
   background: radial-gradient(ellipse at top, #52091a, #29040b 75%) fixed;
   overflow-x: hidden;
 }
+
+body:not(:has(.cover[open])) { background: radial-gradient(ellipse at top, var(--night), #080f26 75%) fixed; }
 
 /* ---------- Lanterns ---------- */
 .lanterns { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -45,14 +54,8 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 56px 16px max(180px, 34svh);
   background:
-    radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent),
-    radial-gradient(1px 1px at 28% 8%, #fff 60%, transparent),
-    radial-gradient(1.5px 1.5px at 47% 22%, #fff 60%, transparent),
-    radial-gradient(1px 1px at 66% 12%, #fff 60%, transparent),
-    radial-gradient(1px 1px at 83% 26%, #fff 60%, transparent),
-    radial-gradient(1.5px 1.5px at 91% 6%, #fff 60%, transparent),
-    radial-gradient(1px 1px at 6% 36%, #fff 60%, transparent),
-    linear-gradient(180deg, #0e1a3a 0%, var(--night) 22%, var(--dusk) 48%, #8a6f9e 68%, #e59b74 86%, #f7c88c 100%);
+    var(--stars),
+    var(--sunset);
   overflow: hidden;
 }
 .hero-text { position: relative; z-index: 2; }
@@ -83,16 +86,24 @@ body {
 }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-/* ---------- Jade sections with damask ---------- */
-.jade {
+/* Keep the sky continuous beneath the palace and through the events. */
+.invite, .farewell {
   position: relative;
-  background-color: var(--jade);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M60 14c10 14 10 30 0 46-10-16-10-32 0-46z'/%3E%3Cpath d='M60 106c10-14 10-30 0-46-10 16-10 32 0 46z'/%3E%3Cpath d='M14 60c14-10 30-10 46 0-16 10-32 10-46 0z'/%3E%3Cpath d='M106 60c-14-10-30-10-46 0 16 10 32 10 46 0z'/%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Ccircle cx='0' cy='0' r='14'/%3E%3Ccircle cx='120' cy='0' r='14'/%3E%3Ccircle cx='0' cy='120' r='14'/%3E%3Ccircle cx='120' cy='120' r='14'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%);
   text-align: center;
 }
-.invite { padding: 84px 0 0; }
+.invite {
+  padding-top: 84px;
+  background: linear-gradient(#0e1a3a, var(--dusk) 20%, var(--night) 39%, #283974 59%, var(--night) 80%, #0e1a3a);
+}
+.invite::before, .farewell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--stars);
+  background-size: 100% 520px;
+  opacity: .55;
+}
 .invite > p, .invite > h2 { padding: 0 20px; }
 .eyebrow { font-family: "Cinzel", serif; letter-spacing: 0.5em; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--cream); }
 .lede { font-style: italic; font-size: clamp(1.1rem, 3.6vw, 1.35rem); color: rgba(253, 244, 220, 0.9); margin: 14px auto 0; max-width: 30em; line-height: 1.5; }
@@ -115,7 +126,8 @@ body {
   position: relative; width: min(260px, 78vw); aspect-ratio: 3 / 4;
   border-radius: 999px 999px 18px 18px; overflow: hidden;
   background: var(--art);
-  box-shadow: 0 18px 40px rgba(10, 50, 45, 0.35), inset 0 0 0 6px rgba(253, 244, 220, 0.18);
+  border: 1px solid var(--gold);
+  box-shadow: 0 18px 40px rgba(7, 14, 43, 0.45), inset 0 0 0 6px rgba(253, 244, 220, 0.18);
 }
 .arch svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .arch::after { /* inner gold border following the arch */
@@ -135,7 +147,11 @@ body {
 }
 
 /* ---------- Closing ---------- */
-.farewell { padding: 80px 20px 110px; background: linear-gradient(180deg, var(--jade-deep), #173f3b); text-align: center; }
+.farewell {
+  padding: 24px 20px 240px;
+  background: linear-gradient(#0e1a3a, var(--night) 30%, var(--dusk) calc(100% - 220px), #8a6f9e calc(100% - 155px), #e59b74 calc(100% - 75px), #f7c88c);
+}
+.farewell .palace { height: 180px; bottom: 0; }
 .count-label { font-family: "Cinzel", serif; letter-spacing: 0.18em; font-size: 0.88rem; margin-top: 10px; color: rgba(253, 244, 220, 0.8); }
 .farewell .lede { margin-top: 30px; }
 .btn {
@@ -153,9 +169,9 @@ body {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scroll-cue { animation: none; } .animate .reveal { opacity: 1; transform: none; transition: none; } }
 
 main { max-width: 620px; margin: auto; box-shadow: 0 0 80px #0008; container-type: inline-size; }
-.haldi { --art: linear-gradient(#ffd86b, #f2a72e 60%, #d9801c); }
-.wedding { --art: linear-gradient(#f7c88c, #d9744a 60%, #9c3b2a); }
-.reception { --art: linear-gradient(#f4a6b8, #d9688a 60%, #a8456a); }
+.haldi { --art: linear-gradient(#33478a, #a97789 45%, #f3ad59); }
+.wedding { --art: linear-gradient(#283974, #91658c 50%, #e58b60); }
+.reception { --art: linear-gradient(var(--night), #495594 45%, #d98b80); }
 .venue, dl { width: min(100%, 260px); text-align: left; border-top: 1px solid #e8c07a88; padding-top: 16px; margin-top: 18px; }
 .venue h4 { font-size: 1.55rem; font-weight: 600; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 1.18rem; }
