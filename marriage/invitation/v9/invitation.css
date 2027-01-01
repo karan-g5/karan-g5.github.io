@@ -28,25 +28,34 @@ body {
 body:not(:has(.cover[open])) { background: radial-gradient(ellipse at top, var(--night), #080f26 75%) fixed; }
 
 /* ---------- Lanterns ---------- */
-.lanterns { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lanterns {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  container-type: size;
+  opacity: .16;
+}
+.hero .lanterns {
+  opacity: 1;
+  mask-image: radial-gradient(ellipse 55% 39% at 50% 36%, #0002 55%, #000 100%);
+}
 .lantern {
-  position: absolute; bottom: -80px;
+  position: absolute; bottom: -36px; margin-left: calc(var(--w) / -2);
   width: var(--w); height: calc(var(--w) * 1.35);
   border-radius: 38% 38% 22% 22% / 30% 30% 18% 18%;
   background:
     radial-gradient(ellipse at 50% 78%, #fff6c8 0%, #ffd27a 22%, var(--flame) 48%, #e0651e 100%);
   box-shadow: 0 0 calc(var(--w) * 0.9) calc(var(--w) * 0.25) rgba(255, 150, 50, 0.45);
-  opacity: var(--o, 0.95);
-  filter: blur(var(--b, 0px));
+  opacity: .92;
+  border-bottom: 1px solid #b35421;
+  border-top: 1px solid #ffcb72;
   animation: rise var(--d) linear infinite, sway calc(var(--d) / 5) ease-in-out infinite alternate;
   animation-delay: var(--delay), var(--delay);
 }
 .lantern::after { /* the little wick glow at the bottom */
   content: ""; position: absolute; left: 30%; right: 30%; bottom: -6%; height: 12%;
-  border-radius: 50%; background: rgba(255, 240, 190, 0.8); filter: blur(2px);
+  border-radius: 50%; background: #fff0be; box-shadow: 0 -2px 5px #fff6d6;
 }
-@keyframes rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-100vh - 240px), 0); } }
-@keyframes sway { from { margin-left: -6px; } to { margin-left: 6px; } }
+@keyframes rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-100cqh - 80px), 0); } }
+@keyframes sway { from { translate: -7px; } to { translate: 7px; } }
 
 /* ---------- Hero: dusk sky ---------- */
 .hero {
@@ -60,19 +69,31 @@ body:not(:has(.cover[open])) { background: radial-gradient(ellipse at top, var(-
 }
 .hero-text { position: relative; z-index: 2; }
 .together {
-  font-family: "Cinzel", serif; font-size: clamp(0.7rem, 2.4vw, 0.9rem);
-  letter-spacing: 0.4em; color: rgba(253, 244, 220, 0.8); margin-bottom: 22px;
+  font: 500 clamp(.72rem, 3cqw, 1rem)/1.4 Cinzel, serif;
+  letter-spacing: .17em; margin-bottom: clamp(22px, 4svh, 40px);
+}
+.together span {
+  display: block; font: 400 clamp(2.6rem, 12cqw, 4rem)/1.25 "Great Vibes", cursive;
+  letter-spacing: normal; color: #ffda96;
 }
 .big-name {
-  font-family: "Cinzel", serif; font-weight: 500;
-  font-size: clamp(3.2rem, 15vw, 5.8rem); line-height: 1;
-  letter-spacing: 0.06em; color: var(--cream);
-  text-shadow: 0 0 30px rgba(255, 210, 140, 0.35), 0 4px 30px rgba(10, 20, 50, 0.5);
+  display: block; font: 500 clamp(3.2rem, 15cqw, 5.8rem)/1 Cinzel, serif;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--cream);
+  text-shadow: 0 0 30px #ffd28c59, 0 4px 30px #0a143280;
 }
-.weds {
-  font-family: "Cinzel", serif; font-size: clamp(0.9rem, 3vw, 1.3rem);
-  letter-spacing: 0.9em; padding-left: 0.9em; margin: 14px 0;
-  color: var(--gold);
+.join {
+  display: flex; align-items: center; justify-content: center; gap: .4em;
+  font: italic 500 clamp(2rem, 10cqw, 3.5rem)/1 "Cormorant Garamond", serif;
+  color: var(--gold); margin: .1em auto .23em;
+}
+.join::before, .join::after {
+  content: ""; width: 1.55em; height: 1px; background: linear-gradient(90deg, transparent, currentColor);
+}
+.join::after { transform: rotate(180deg); }
+@media (max-height: 700px) {
+  .hero { padding-top: 24px; }
+  .hero .lanterns { mask-image: radial-gradient(ellipse 59% 42% at 50% 33%, #0002 68%, #000); }
+  .hero .scroll-cue { margin-top: 16px; }
 }
 .hero-date {
   margin-top: 26px; font-family: "Cinzel", serif;

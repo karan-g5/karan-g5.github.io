@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../v6/opening.css" />
   <link rel="stylesheet" href="../v8/envelope.css?v=silk" />
   <link rel="stylesheet" href="../v8/invitation.css" />
-  <link rel="stylesheet" href="invitation.css?v=dusk" />
+  <link rel="stylesheet" href="invitation.css?v=lanterns" />
 </head>
 <body>
   <dialog class="cover envelope" aria-label="Karan and Pooja’s wedding invitation">
@@ -66,14 +66,13 @@
   <main>
   <!-- ===== Hero ===== -->
   <header class="hero">
-    <div class="lanterns" id="sky-lanterns" aria-hidden="true"></div>
 
     <div class="hero-text">
-      <p class="together">THE WEDDING OF</p>
+      <p class="together"><span>Pack your bags,</span> we’re getting married!</p>
       <h1>
-        <span class="big-name" style="display:block">KARAN</span>
-        <span class="weds" style="display:block">WEDS</span>
-        <span class="big-name" style="display:block">POOJA</span>
+        <span class="big-name">Karan</span>
+        <span class="join">&amp;</span>
+        <span class="big-name">Pooja</span>
       </h1>
       <p class="hero-date">24 · 01 · 2027</p>
       <a class="scroll-cue" href="#invite">SCROLL ↓</a>
@@ -236,20 +235,30 @@
     document.querySelector(".wedding").innerHTML = mandap("#fff0d6");
     document.querySelector(".reception").innerHTML = notes("#ffe9ef");
 
-    function lanterns(el, count, sizes) {
+    // Stagger the lamps across the full sky, with smaller lights behind the event details.
+    function lanterns(section, count, scale) {
+      const sky = document.createElement("div");
+      sky.className = "lanterns";
+      sky.setAttribute("aria-hidden", "true");
+      section.prepend(sky);
       for (let i = 0; i < count; i++) {
-        const l = document.createElement("span");
-        const w = sizes[0] + Math.random() * (sizes[1] - sizes[0]);
-        const far = w < (sizes[0] + sizes[1]) / 2;
-        l.className = "lantern";
-        l.style.cssText = `left:${(i % 2 ? 84 : 1) + Math.random() * 6}%;--w:${w}px;--d:${(far ? 34 : 24) + Math.random() * 16}s;` +
-          `--delay:${-Math.random() * 40}s;--o:${far ? 0.75 : 0.95};--b:${far ? 1 : 0}px;--rest:${10 + Math.random() * 70}%`;
-        el.appendChild(l);
+        const lamp = document.createElement("span");
+        const x = (i + 0.25 + Math.random() * 0.5) / count;
+        const depth = Math.random();
+        const duration = (44 - depth * 18) / scale;
+        const phase = (i * 0.618 + Math.random() * 0.08) % 1;
+        lamp.className = "lantern";
+        lamp.style.left = (3 + x * 94) + "%";
+        lamp.style.setProperty("--w", (8 + depth * 17) * scale + "px");
+        lamp.style.setProperty("--d", duration + "s");
+        lamp.style.setProperty("--delay", -duration * phase + "s");
+        lamp.style.setProperty("--rest", phase * 95 + "%");
+        sky.appendChild(lamp);
       }
     }
-    const small = innerWidth < 600;
-    lanterns(document.getElementById("sky-lanterns"), small ? 16 : 24, small ? [8, 30] : [12, 40]);
-
+    lanterns(document.querySelector(".hero"), 24, 1);
+    lanterns(document.querySelector(".invite"), 26, 0.48);
+    lanterns(document.querySelector(".farewell"), 10, 0.48);
 
     // Reveal sections as they scroll into view
     if ("IntersectionObserver" in window) {
