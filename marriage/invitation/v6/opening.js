@@ -11,7 +11,9 @@ if (cover.showModal && !location.hash && !scrollY) {
   cover.showModal();
   cover.addEventListener("cancel", () => cover.remove());
   button.addEventListener("click", () => {
-    if (reduced.matches || cover.classList.contains("opening")) {
+    // Extra taps must not cut the opening short.
+    if (cover.classList.contains("opening")) return;
+    if (reduced.matches) {
       dismiss();
       return;
     }
