@@ -100,6 +100,8 @@ body { background: radial-gradient(ellipse at top, #263c64, #080f26 80%) fixed; 
 .lake-lights i:nth-child(4) { left: 75%; top: 56%; width: 2.4cqw; --drift: 3.8s -3.4s; }
 .lake-lights i:nth-child(5) { left: 7%;  top: 74%; width: 3.3cqw; --drift: 4.8s -4.5s; }
 .lake-lights i:nth-child(6) { left: 90%; top: 71%; width: 2.7cqw; --drift: 5.8s -5.6s; }
+.lake-lights i:nth-child(7) { left: 23%; top: 58%; width: 2.8cqw; --drift: 5.2s -1.7s; }
+.lake-lights i:nth-child(8) { left: 84%; top: 63%; width: 3.4cqw; --drift: 4.4s -3.1s; }
 @media (prefers-reduced-motion: no-preference) {
   .lake-lights i { animation: floatLamp var(--drift) ease-in-out infinite alternate; }
 }
