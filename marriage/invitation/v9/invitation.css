@@ -1,4 +1,5 @@
 :root {
+  --serif: "Cormorant Garamond", Georgia, serif;
   --night: #14244d;
   --cream: #fdf4dc;
   --gold: #ffda99;
@@ -15,7 +16,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--serif);
   color: var(--cream);
   background: radial-gradient(ellipse at top, #52091a, #29040b 75%) fixed;
   overflow-x: hidden;
@@ -97,7 +98,7 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   z-index: 2;
 }
 .greeting {
-  font: italic 500 min(6.5cqw, 3.7cqh)/1.25 "Cormorant Garamond", Georgia, serif;
+  font: italic 500 min(6.5cqw, 3.7cqh)/1.25 var(--serif);
   color: var(--gold);
 }
 .announcement { margin-top: 1cqh; }
@@ -200,11 +201,12 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .content { font-size: clamp(15px, 4.18cqw, 22px); }
 .skyline { color: #091834; }
 .content h2, .content h3, .timeline, .signature {
-  font: 500 8cqw/1.12 "Cormorant Garamond", Georgia, serif;
+  font: 500 8cqw/1.12 var(--serif);
 }
 .content h2 { font-size: 11cqw; letter-spacing: -.025em; margin: 3cqw 0 9cqw; }
 .content h3 { margin-bottom: 1.5cqw; }
 .venue { text-align: left; }
+.venue .content { font: 500 clamp(18px, 5.25cqw, 28px)/1.35 var(--serif); }
 .map, .calendar {
   display: inline-flex;
   align-items: center;
