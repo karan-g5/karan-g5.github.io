@@ -1,15 +1,15 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Karan & Pooja//Wedding//EN
+PRODID:-//Pooja & Karan//Wedding//EN
 BEGIN:VEVENT
 UID:karan-pooja-wedding-20270124@karan-g5.github.io
 DTSTAMP:20270102T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
-SUMMARY:Karan & Pooja's Wedding
+SUMMARY:Pooja & Karan's Wedding
 LOCATION:Kamal Celebrations\, Nagpur\, Maharashtra
 DESCRIPTION:Varaat 9 am · Varmala 10:48 am · Saptapadi 3 pm · Pathavani
   5 pm IST
-URL:https://karan-g5.github.io/marriage/invitation/v9/
+URL:https://karan-g5.github.io/marriage/invitation/i2/
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,289 @@
+:root {
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --night: #14244d;
+  --cream: #fdf4dc;
+  --gold: #ffda99;
+  --stars:
+    radial-gradient(1px 1px at 12% 18%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 28% 8%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 47% 22%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 66% 12%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 83% 26%, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 91% 6%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 6% 36%, #fff 60%, transparent);
+  --flame: #ffb04a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--serif);
+  color: var(--cream);
+  background: radial-gradient(ellipse at top, #52091a, #29040b 75%) fixed;
+  overflow-x: hidden;
+}
+
+body:not(:has(.cover[open])) { background: radial-gradient(ellipse at top, var(--night), #080f26 75%) fixed; }
+
+/* ---------- Lanterns ---------- */
+.lanterns {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  container-type: size;
+  z-index: -1;
+  opacity: .24;
+  mask-image: linear-gradient(#000a 45%, #000 80%);
+}
+.hero .lanterns {
+  z-index: auto;
+  opacity: 1;
+  mask-image: radial-gradient(ellipse 52% 23% at 50% 24%, #0001 53%, #000 100%);
+}
+.lantern {
+  position: absolute; bottom: -36px; margin-left: calc(var(--w) / -2);
+  width: var(--w); height: calc(var(--w) * 1.35);
+  border-radius: 38% 38% 22% 22% / 30% 30% 18% 18%;
+  background:
+    radial-gradient(ellipse at 50% 78%, #fff6c8 0%, #ffd27a 22%, var(--flame) 48%, #e0651e 100%);
+  box-shadow: 0 0 calc(var(--w) * 0.9) calc(var(--w) * 0.25) rgba(255, 150, 50, 0.45);
+  opacity: .92;
+  border-bottom: 1px solid #b35421;
+  border-top: 1px solid #ffcb72;
+  animation: rise var(--d) linear infinite, sway calc(var(--d) / 5) ease-in-out infinite alternate;
+  animation-delay: var(--delay), var(--delay);
+}
+.lantern::after { /* the little wick glow at the bottom */
+  content: ""; position: absolute; left: 30%; right: 30%; bottom: -6%; height: 12%;
+  border-radius: 50%; background: #fff0be; box-shadow: 0 -2px 5px #fff6d6;
+}
+@keyframes rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-100cqh - 80px), 0); } }
+@keyframes sway { from { translate: -7px; } to { translate: 7px; } }
+
+main {
+  max-width: 620px;
+  margin: auto;
+  box-shadow: 0 0 80px #0008;
+  container-type: inline-size;
+  background: #091834;
+  font: 400 16px/1.5 "DM Sans", sans-serif;
+}
+.artwork { position: absolute; }
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--stars), linear-gradient(#091834, #233b70 68%, #795581 88%, #ffb588);
+}
+.eyeline {
+  display: block;
+  font: 600 clamp(11px, 3.32cqw, 17px)/1.5 "DM Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.gold { color: var(--gold); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Scale the composition as a single scene on tall and wide screens. */
+.hero {
+  height: clamp(128cqw, 100svh, 238cqw);
+  container-type: size;
+  text-align: center;
+  background: var(--stars), linear-gradient(#071634, #1e356a 36%, #ad7490 57%, #ffb077 72%, #2e325f 94%, #091834);
+}
+.hero-copy {
+  position: absolute;
+  inset: 0 0 57%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3cqh;
+  z-index: 2;
+}
+.greeting {
+  font: italic 500 min(6.5cqw, 3.7cqh)/1.25 var(--serif);
+  color: var(--gold);
+}
+.announcement { margin-top: 1cqh; }
+.hero h1 {
+  position: relative;
+  width: 100%;
+  margin: 2.5cqh 0 .9cqh;
+  font: 400 min(14cqw, 7.95cqh)/1.28 "Great Vibes", "Snell Roundhand", cursive;
+  white-space: nowrap;
+}
+.hero h1 span { display: block; }
+.hero time { font: 500 min(4.5cqw, 2.6cqh)/1.5 Cinzel, Georgia, serif; letter-spacing: .1em; }
+.lake, .skyline {
+  display: block;
+  position: absolute;
+  width: 100%;
+  bottom: -1px;
+  left: 0;
+  pointer-events: none;
+}
+.lake { height: 34%; }
+.couple {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  translate: -50% -50%;
+  width: min(88cqw, 46cqh);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center bottom;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 12cqw #ffd59b66, 0 1.2cqw 3cqw #0b153650;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12%;
+  background: linear-gradient(transparent, #091834 78%);
+  pointer-events: none;
+}
+
+/* Start when the shared envelope closes. The first frames also work when the opening is skipped. */
+.hero h1 i { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .greeting { animation: write 1s ease-in-out both; }
+  .announcement { animation: appear .6s .45s both; }
+  .hero h1 span { animation: appear .65s 1s ease-out both, gleam 1.2s 1s ease-in-out both; }
+  .hero time { animation: appear .65s 1.55s both; }
+  .hero h1 i {
+    display: block;
+    position: absolute;
+    top: 12%;
+    left: 13%;
+    width: min(5.4cqw, 3cqh);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 0 .6rem #ffcc65);
+    animation: sparkle .95s 1.05s ease-in-out both;
+  }
+  .hero h1 i::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #fff7cd;
+    clip-path: polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
+  }
+  .hero h1 i:nth-of-type(2) { left: 35%; top: 62%; animation-delay: 1.26s; }
+  .hero h1 i:nth-of-type(3) { left: 60%; top: 8%; animation-delay: 1.26s; }
+  .hero h1 i:nth-of-type(4) { left: 83%; top: 48%; }
+  .cover[open] ~ main .hero-copy * { animation-play-state: paused; }
+  .animate .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+  .animate .reveal.in { opacity: 1; transform: none; }
+}
+@keyframes write {
+  from { clip-path: inset(-25% 100% -25% 0); opacity: .1; }
+  to { clip-path: inset(-25% 0 -25% 0); opacity: 1; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+@keyframes gleam {
+  0%, 100% { color: var(--cream); text-shadow: 0 0 0 transparent; }
+  55% { color: #fff4c9; text-shadow: 0 0 16px #ffcc72ad; }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  43% { opacity: 1; transform: scale(1.2) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lantern { animation: none; bottom: var(--rest); }
+}
+
+/* Gold lantern markers keep the dates and the four ceremony times aligned. */
+.panel:not(.hero) {
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 210cqw);
+  padding: 14cqw 9cqw 37cqw;
+}
+.content { font-size: clamp(15px, 4.18cqw, 22px); }
+.skyline { color: #091834; }
+.content h2, .content h3, .timeline, .signature {
+  font: 500 8cqw/1.12 var(--serif);
+}
+.content h2 { font-size: 11cqw; letter-spacing: -.025em; margin: 3cqw 0 9cqw; }
+.content h3 { margin-bottom: 1.5cqw; }
+.venue { text-align: left; }
+.venue .content { font: 500 clamp(18px, 5.25cqw, 28px)/1.35 var(--serif); }
+.map, .calendar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .55em;
+  font-size: .9em;
+  color: var(--gold);
+}
+.map svg { width: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.content .schedule {
+  font: 600 clamp(11px, 3.32cqw, 17px)/1.5 "DM Sans", sans-serif;
+  border-top: 1px solid #ffda9955;
+  padding-top: 6cqw;
+  margin: 5cqw 0;
+}
+.timeline {
+  position: relative;
+  margin-left: 1.6cqw;
+  padding-left: 7cqw;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: 0;
+  background: #ffda9977;
+  top: 3.4cqw;
+  bottom: 3.4cqw;
+}
+.timeline dt, .timeline article { position: relative; }
+.timeline dt::before, .timeline article::before {
+  content: "";
+  position: absolute;
+  width: 2.8cqw;
+  height: 3.6cqw;
+  left: -8.4cqw;
+  top: 1.6cqw;
+  border-radius: 40% 40% 20% 20%;
+  background: linear-gradient(#f58c43, #fff1a6);
+  box-shadow: 0 0 3cqw #ffa83e;
+}
+dl.timeline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4.2cqw 0;
+  font-size: 6cqw;
+  font-variant-numeric: lining-nums;
+}
+dd { text-align: right; }
+.festivities .content h2 { margin-bottom: 12cqw; }
+.festivities .timeline { font: inherit; }
+.festivities .timeline::before { top: 2.4cqw; bottom: auto; height: 100%; background: linear-gradient(#ffda9977 70%, transparent); }
+.festivities article::before { top: .65cqw; }
+.festivities article + article { margin-top: 15cqw; }
+.festivities article h3 { margin-top: 2cqw; font-size: 10cqw; }
+.farewell { text-align: center; }
+.farewell .content h2 { font-size: 9.2cqw; text-wrap: balance; }
+.clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 5cqw;
+  font-size: clamp(10px, 2.95cqw, 15px);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.clock div + div { border-left: 1px solid #ffda9966; }
+.clock span { display: block; color: var(--gold); font: 500 9cqw/1.25 Cinzel, serif; }
+.calendar {
+  margin: 6cqw auto 9cqw;
+  padding: .75em 1.6em;
+  border: 1px solid #ffda9988;
+  border-radius: 2em;
+}
+.map:hover, .calendar:hover { color: #fff5d3; }
+.message { text-wrap: pretty; }
+.signature { margin-top: 7cqw; font-style: italic; font-size: 6cqw; }
+.signature strong { display: block; font: 400 10cqw/1.5 "Great Vibes", cursive; }
